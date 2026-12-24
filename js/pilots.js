@@ -1,6 +1,6 @@
-import { load, el, entry, time, date, local } from './feed.js?v=889e250285';
-import { face, bust } from './skin.js?v=889e250285';
-import { find, passport } from './names.js?v=889e250285';
+import { load, el, entry, time, date, local } from './feed.js?v=0fe3e5734d';
+import { face, bust } from './skin.js?v=0fe3e5734d';
+import { find, passport } from './names.js?v=0fe3e5734d';
 
 const $ = s => document.querySelector(s), card = $('#licence'), msg = $('#msg'); let pilots = [];
 

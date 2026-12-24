@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { clean, current, time, date } from '../js/feed.js';
 import { points, path } from '../js/trail.js';
 import { find, passport } from '../js/names.js';
-import { clean as goods, pick, rows, spurs } from '../js/goods.js';
+import { clean as goods, pick, picture, rows, spurs } from '../js/goods.js';
 
 test('the snapshot fits the pages', () => {
   const f = clean(JSON.parse(readFileSync(new URL('../data/site.json', import.meta.url))));
@@ -32,11 +32,16 @@ test('finding a pilot', () => {
 });
 test('the line under the licence is always 36 long', () => { for (const [n, p] of [['abc', 0], ['A_Name_Of_16_Chr', 1234], ['x_1', 7]]) assert.equal(passport(n, p).length, 36); });
 
+test('item pictures', () => {
+  assert.equal(picture('create:track'), 'img/item/create/track.webp'); assert.equal(picture('a:b/c'), 'img/item/a/b/c.webp');
+  for (const no of [undefined, 'track', '../x:y', 'a:../../js/x', 'a:/b', 'a:b?c', 'javascript:alert(1)']) assert.equal(picture(no), null, String(no));
+});
+
 test('the market', () => {
   const m = goods(JSON.parse(readFileSync(new URL('../data/market.json', import.meta.url)))); assert.ok(m.shops.length > 5);
   assert.ok(!/"[xyz]"|"o"|region/.test(readFileSync(new URL('../data/market.json', import.meta.url), 'utf8')), 'no places, no account ids');
   const bad = goods({ shops: [{ n: '<b>', items: [{ i: 'A', c: 1, p: 1 }] }, { n: 'Good_One', k: 'x', items: [null, { i: 'Free', c: 1, p: 0 }, { i: 'Wine', c: 2, p: 5, l: -3 }] }] });
-  assert.deepEqual(bad.shops, [{ seller: 'Good_One', skin: null, items: [{ item: 'Wine', extra: '', amount: 2, price: 5, left: 0 }] }]);
+  assert.deepEqual(bad.shops, [{ seller: 'Good_One', skin: null, items: [{ item: 'Wine', extra: '', pic: null, amount: 2, price: 5, left: 0 }] }]);
   assert.equal(pick(bad.shops, '', false).length, 0); assert.equal(pick(bad.shops, 'WINE good', true).length, 1); assert.equal(pick(bad.shops, 'wine x', true).length, 0);
   const i = (item, price = 2) => ({ item, extra: '', amount: 64, price, left: 1 }), r = rows([i('Red Concrete'), i('Blue Concrete'), i('Light Blue Concrete'), i('Pink Concrete'), i('Green Concrete', 3), i('Glass')]);
   assert.deepEqual(r.map(x => [x.item, x.left, x.kinds?.length]), [['Concrete', 4, 4], ['Green Concrete', 1, undefined], ['Glass', 1, undefined]]);

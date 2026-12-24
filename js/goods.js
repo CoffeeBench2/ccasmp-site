@@ -1,12 +1,15 @@
 // What players sell. Item and seller names come from the game, so they only ever reach the page as text.
 const NAME = /^\w{3,16}$/, SKIN = /^[0-9a-f]{40,64}$/;
+// an item's id becomes the path of its picture
+const ID = /^([a-z0-9_-][a-z0-9_.-]*):([a-z0-9_-]+(?:\/[a-z0-9_-]+)*)$/;
+export const picture = id => { const m = ID.exec(id); return m ? `img/item/${m[1]}/${m[2]}.webp` : null; };
 const count = v => Number.isInteger(v) && v >= 0 ? v : 0, text = (v, max) => typeof v === 'string' ? v.slice(0, max) : '';
 
 export function clean(f) {
   const shops = (Array.isArray(f.shops) ? f.shops : []).filter(s => s && NAME.test(s.n)).map(s => ({
     seller: s.n, skin: SKIN.test(s.k) ? s.k : null,
     items: (Array.isArray(s.items) ? s.items : []).filter(i => i && text(i.i, 80) && count(i.c) && count(i.p))
-      .map(i => ({ item: text(i.i, 80), extra: text(i.e, 300), amount: i.c, price: i.p, left: count(i.l) })) }));
+      .map(i => ({ item: text(i.i, 80), pic: picture(i.d), extra: text(i.e, 300), amount: i.c, price: i.p, left: count(i.l) })) }));
   return { at: count(f.at), shops: shops.filter(s => s.items.length) };
 }
 
@@ -21,7 +24,7 @@ export function pick(shops, q, soldOut) {
 export function rows(items) {
   const by = new Map(), key = i => i.extra ? i : `${i.amount} ${i.price} ${i.item.split(' ').pop()}`;
   for (const i of items) by.set(key(i), [...by.get(key(i)) || [], i]);
-  return [...by.values()].flatMap(g => g.length < 4 ? g : [{ item: ending(g.map(i => i.item)), amount: g[0].amount, price: g[0].price, extra: '', left: g.reduce((n, i) => n + i.left, 0), kinds: g }]);
+  return [...by.values()].flatMap(g => g.length < 4 ? g : [{ item: ending(g.map(i => i.item)), pic: g[g.length >> 1].pic, amount: g[0].amount, price: g[0].price, extra: '', left: g.reduce((n, i) => n + i.left, 0), kinds: g }]);
 }
 function ending(names) {
   const w = names.map(n => n.split(' ').reverse()); let n = 0;

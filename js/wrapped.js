@@ -1,8 +1,8 @@
-import { get, load, el, date, time } from './feed.js?v=6a7175a1fd';
-import { find } from './names.js?v=6a7175a1fd';
-import { clean } from './year.js?v=6a7175a1fd';
-import { recorder, film } from './recorder.js?v=6a7175a1fd';
-import { tune as cut } from './music.js?v=6a7175a1fd';
+import { get, load, el, date, time } from './feed.js?v=432ebcd235';
+import { find } from './names.js?v=432ebcd235';
+import { clean } from './year.js?v=432ebcd235';
+import { recorder, film } from './recorder.js?v=432ebcd235';
+import { tune as cut } from './music.js?v=432ebcd235';
 
 const $ = s => document.querySelector(s), c = $('#tape'), g = c.getContext('2d', { alpha: false }), bar = $('#at'), play = $('#play'), sound = $('#sound'), msg = $('#msg'), still = matchMedia('(prefers-reduced-motion: reduce)');
 let year, names, rec, t = 0, on = false, before = 0, asked = 0, busy = false, ctx, src, began = 0, mute = false;
@@ -10,7 +10,7 @@ let year, names, rec, t = 0, on = false, before = 0, asked = 0, busy = false, ct
 function paint() { const w = Math.round(c.clientWidth * Math.min(2, devicePixelRatio || 1)); if (!w || !rec) return; if (c.width !== w) { c.width = w; c.height = Math.round(w * 16 / 9); } g.setTransform(w / rec.W, 0, 0, w / rec.W, 0, 0); rec.draw(g, t); bar.value = t; }
 /** The music follows the paper. Browsers only allow sound after a click, so it waits for one. */
 const tune = r => r.tune ??= cut(r.strip);
-function label() { sound.textContent = ctx && !mute ? 'Mute' : 'Unmute'; }
+function label() { const loud = !!ctx && !mute; sound.classList.toggle('loud', loud); sound.querySelector('span').textContent = loud ? 'Mute' : 'Unmute'; }
 function wake() { try { ctx ??= new AudioContext(); ctx.resume(); } catch { /* no sound here */ } label(); }
 function quiet() { if (src) { src.stop(); src = null; } }
 async function hear() {

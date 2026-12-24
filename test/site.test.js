@@ -10,6 +10,8 @@ import { clean as book, search, holders, easy, lead, held } from '../js/ledger.j
 import { clean as photos, picture as jpg, step } from '../js/photos.js';
 import { clean as goods, pick, picture, rows, spurs } from '../js/goods.js';
 
+import { clean as year, story, strip, curve } from '../js/year.js';
+
 test('the snapshot fits the pages', () => {
   const f = clean(JSON.parse(readFileSync(new URL('../data/site.json', import.meta.url))));
   assert.equal(f.days.length, 31); assert.equal(f.clock.length, 24); assert.ok(f.pilots.length > 100); assert.ok(f.signed >= f.pilots.length);
@@ -81,3 +83,14 @@ test('the ship turns around its own points and stays in the picture', () => {
   let most = 0; for (let i = 14; i < bin.length; i += 16) most = Math.max(most, bin[i]);
   assert.equal(most, ship.parts.length);
 });
+
+test('every pilot has a strip that runs forward and ends on the right hours', () => {
+  const y = year(JSON.parse(readFileSync(new URL('../data/year.json', import.meta.url)))), names = JSON.parse(readFileSync(new URL('../data/names.json', import.meta.url))); assert.ok(y.pilots.length > 100);
+  for (const p of [y.crew, ...y.pilots]) {
+    const s = story(p, y, names), l = strip(s); assert.ok(l.length > 6 && l.length < 45, `${p.name} ${l.length}`); let a = -1, h = -1;
+    for (let t = 0; t <= l.length; t += .05) { const q = l.pos(t), x = l.pen(q), v = l.hours(q); assert.ok(q >= a - 1e-6 && v >= h - 1e-6 && x >= 149 && x <= 951, `${p.name} ${t} ${q} ${x} ${v} ${h}`); a = q; h = v; }
+    assert.ok(Math.abs(l.hours(l.pos(l.length)) - p.total / 3600) < .01, p.name); assert.ok(!JSON.stringify(s).includes('NaN') && !JSON.stringify(s).includes('undefined'), p.name);
+  }
+});
+test('bad entries never reach the recorder', () => { const y = year({ days: 3, start: 'x', pilots: [{ n: '<b>' }, null, { n: 'Good_One', w: [99, 5, 1, 60], mined: 'x', j: ['constructor', 1] }] }); assert.equal(y.pilots.length, 1); assert.deepEqual(y.pilots[0].w, [0, 60, 0]); assert.equal(y.pilots[0].job, null); assert.equal(y.start, '2026-10-07'); });
+test('the curve goes through its points', () => { const f = curve([[0, 0], [2, 5], [3, 5], [9, 1]]); for (const [x, v] of [[0, 0], [2, 5], [3, 5], [9, 1], [-1, 0], [10, 1]]) assert.equal(f(x), v); });

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b1a10">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://textures.minecraft.net https://gist.githubusercontent.com; connect-src 'self' https://gist.githubusercontent.com; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Your 2026 on Coffee's Aero SMP</title>
+<meta name="description" content="Type your name and watch a pen draw your year on the server: your hours, your busiest day, what you built and broke.">
+<link rel="canonical" href="https://ccasmp.com/year.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coffee's Aero SMP">
+<meta property="og:title" content="Your 2026 on Coffee's Aero SMP">
+<meta property="og:description" content="Type your name and watch a pen draw your year on the server: your hours, your busiest day, what you built and broke.">
+<meta property="og:url" content="https://ccasmp.com/year.html">
+<meta property="og:image" content="https://ccasmp.com/img/share-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A four-rotor airship above a walking machine in the badlands at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=7a15c3d2b8">
+<script type="module" src="js/wrapped.js?v=7a15c3d2b8"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap">
+  <a class="home" href="./"><img src="img/logo.webp" alt="" width="50" height="50">Coffee's Aero SMP</a>
+  <nav aria-label="Main"><a href="join.html">Join</a><a href="pilots.html">Pilots</a><a href="year.html" aria-current="page">My 2026</a><a href="records.html">Records</a><a href="market.html">Market</a><a href="gallery.html">Gallery</a><a href="https://wiki.ccasmp.com/">Wiki</a><a href="https://shop.ccasmp.com/">Shop</a><a href="https://discord.gg/AnFUh5vTz6">Discord</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap page year">
+  <div class="side">
+    <h1>A pen drew your year</h1>
+    <p class="lead">Old aircraft carried a recorder that drew the whole flight on a strip of paper. We kept one for every pilot. Type your name and let it run.</p>
+    <form class="find" id="find" role="search"><label class="vh" for="who">Player name</label><input id="who" name="p" list="names" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Player name"><datalist id="names"></datalist><button>Show my 2026</button></form>
+    <p class="msg" id="msg" role="status"></p>
+    <h2 id="whose">&nbsp;</h2>
+    <div class="acts"><button type="button" id="video" disabled>Save video</button><button type="button" id="picture" disabled>Save picture</button><button type="button" id="link" disabled>Copy link</button></div>
+    <button type="button" class="plain" id="all">Show the whole server</button>
+    <p class="lab" id="stamp"></p>
+  </div>
+  <div class="box"><canvas id="tape" width="540" height="960" role="img"></canvas><div class="run"><button type="button" id="play" disabled>Play</button><label class="vh" for="at">Place on the strip</label><input type="range" id="at" min="0" max="30" step="0.05" value="0"></div></div>
+  <section class="part told"><h2>In words</h2><dl id="words"></dl>
+    <p class="lab">Days run from midnight to midnight UTC. Seasons 1 and 2 only have their total, because the recorder has gaps before season 3. Don't want to be here? Type <code>/discord settings</code> in the game and switch off your cards.</p></section>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Coffee's Aero SMP is run by players. It is not affiliated with Mojang, Microsoft or the makers of the mods we use.</p>
+  <nav aria-label="More"><a href="https://discord.gg/AnFUh5vTz6">Discord</a><a href="https://wiki.ccasmp.com/">Wiki</a><a href="https://shop.ccasmp.com/">Shop</a><a href="https://wiki.ccasmp.com/rules">Rules</a></nav>
+</div></footer>
+</body>
+</html>

@@ -33,7 +33,7 @@ const FEATS = [
   ['minecraft:target_hit', 'Most targets hit', times, 'minecraft:target'],
 ];
 export const KINDS = { feat: 'Feats', mined: 'Mined', crafted: 'Crafted', killed: 'Killed' };
-const pretty = id => id.split(':')[1].split('/').pop().split('_').filter(Boolean).map((w, i) => i && /^(of|the|and|on|a|in|with)$/.test(w) ? w : w[0].toUpperCase() + w.slice(1)).join(' ');
+export const pretty = id => id.split(':')[1].split('/').pop().split('_').filter(Boolean).map((w, i) => i && /^(of|the|and|on|a|in|with)$/.test(w) ? w : w[0].toUpperCase() + w.slice(1)).join(' ');
 
 /** `names`: what the game calls an item when its id says something else. Every record has its first three, best first. */
 export function clean(f, names = {}) {

@@ -10,6 +10,7 @@ import { clean as book, search, holders, easy, lead, held } from '../js/ledger.j
 import { clean as photos, picture as jpg, step } from '../js/photos.js';
 import { clean as goods, pick, picture, rows, spurs } from '../js/goods.js';
 
+import { from } from '../js/music.js';
 import { drawing } from '../js/yearend.js';
 import { clean as year, story, strip, curve } from '../js/year.js';
 
@@ -96,3 +97,7 @@ test('every pilot has a strip that runs forward and ends on the right hours', ()
 test('bad entries never reach the recorder', () => { const y = year({ days: 3, start: 'x', pilots: [{ n: '<b>' }, null, { n: 'Good_One', w: [99, 5, 1, 60], mined: 'x', j: ['constructor', 1] }] }); assert.equal(y.pilots.length, 1); assert.deepEqual(y.pilots[0].w, [0, 60, 0]); assert.equal(y.pilots[0].job, null); assert.equal(y.start, '2026-10-07'); });
 test('the curve goes through its points', () => { const f = curve([[0, 0], [2, 5], [3, 5], [9, 1]]); for (const [x, v] of [[0, 0], [2, 5], [3, 5], [9, 1], [-1, 0], [10, 1]]) assert.equal(f(x), v); });
 test('the pen in the menu stops after 31 December', () => { assert.ok(drawing(new Date(2026, 11, 25))); assert.ok(drawing(new Date(2026, 11, 31, 23, 59, 59))); assert.ok(!drawing(new Date(2027, 0, 1))); });
+test('the beat drops with the pen, and the song is long enough for everybody', () => {
+  const y = year(JSON.parse(readFileSync(new URL('../data/year.json', import.meta.url))));
+  for (const p of [y.crew, ...y.pilots]) { const l = strip(story(p, y)), a = from(l), tr = l.items.find(i => i.kind === 'trace'); assert.ok(a > 0 && a + l.length < 40, `${p.name} ${a} ${l.length}`); if (tr) assert.ok(Math.abs(l.pos(6 - a) - tr.top) < 1, p.name); }
+});

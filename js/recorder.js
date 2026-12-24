@@ -1,7 +1,7 @@
 // Draws the flight recorder: paper coming off a brass roller, a pen, and the counter below. One picture is 1080 x 1920, for any moment t.
-import { strip, story, short, ZERO, FULL, STEP } from './year.js?v=d6c3b50633';
-import { bust } from './skin.js?v=d6c3b50633';
-import { date, time } from './feed.js?v=d6c3b50633';
+import { strip, story, short, ZERO, FULL, STEP } from './year.js?v=6a7175a1fd';
+import { bust } from './skin.js?v=6a7175a1fd';
+import { date, time } from './feed.js?v=6a7175a1fd';
 
 const W = 1080, H = 1920, PEN = 1390, INK = '#2b1a10', COFFEE = '#6b4529', RED = '#a8402b', PAPER = '#f7edda', LINE = 'rgb(122 82 51 / .3)', BRASS = '#d79a3c', CREAM = '#f6ebdd';
 const sag = x => -20 * (1 - ((x - 540) / 480) ** 2);       // the pen swings on an arm, so its lines of time are arcs
@@ -80,17 +80,19 @@ export async function recorder(p, y, names) {
       const turn = roll < 0 ? 0 : t >= l.land ? 0 : roll; for (const [e, o] of [[cur, 0], [(cur + 1) % 10, 1]]) put(g, String(e), bx + w / 2, 1748 + (o - turn) * 112, 86, { weight: 700, align: 'center' });
       const sh = g.createLinearGradient(0, 1660, 0, 1772); [[0, .4], [.2, .08], [.5, 0], [.8, .08], [1, .4]].forEach(([q, z]) => sh.addColorStop(q, `rgb(43 26 16 / ${z})`)); g.fillStyle = sh; g.fillRect(bx, 1660, w, 112); g.restore();
     }
-    put(g, 'hours', 984, 1822, 36, { color: '#d9bd97', align: 'right' });
+    put(g, 'hours', 984, 1822, 36, { color: '#d9bd97', align: 'right' }); if (t < l.length) put(g, "Music: Groovin' by Peyruis, CC BY 3.0", 92, 1882, 28, { color: '#d9bd97' });
   }
   return { story: s, strip: l, length: l.length, draw, W, H };
 }
 
 /** Films the recorder in real time. Resolves with a file, or null when the browser can't or the page was left. */
-export async function film(rec, name, tell) {
-  const type = typeof MediaRecorder !== 'undefined' && ['video/mp4;codecs=avc1.640028', 'video/mp4;codecs=avc1.42E028', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(q => MediaRecorder.isTypeSupported(q)), c = document.createElement('canvas'); if (!type || !c.captureStream) return null;
-  c.width = rec.W; c.height = rec.H; const g = c.getContext('2d', { alpha: false }); rec.draw(g, 0); const m = new MediaRecorder(c.captureStream(30), { mimeType: type, videoBitsPerSecond: 9e6 }), parts = []; m.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
-  const done = new Promise(ok => { m.onstop = ok; }); let left = document.hidden; const away = () => { if (document.hidden) left = true; }; document.addEventListener('visibilitychange', away); m.start(500); const from = performance.now();
+export async function film(rec, name, tell, tune) {
+  const type = typeof MediaRecorder !== 'undefined' && (tune ? ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1.42E028,mp4a.40.2', 'video/mp4;codecs=avc1.640028,opus', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'] : ['video/mp4;codecs=avc1.640028', 'video/mp4;codecs=avc1.42E028', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm']).find(q => MediaRecorder.isTypeSupported(q)), c = document.createElement('canvas'); if (!type || !c.captureStream) return null;
+  c.width = rec.W; c.height = rec.H; const g = c.getContext('2d', { alpha: false }); rec.draw(g, 0); const see = c.captureStream(30), x = tune && new AudioContext(), src = x && x.createBufferSource();
+  if (x) { const d = x.createMediaStreamDestination(); src.buffer = tune; src.connect(d); see.addTrack(d.stream.getAudioTracks()[0]); await x.resume(); }
+  const m = new MediaRecorder(see, { mimeType: type, videoBitsPerSecond: 9e6, audioBitsPerSecond: 192e3 }), parts = []; m.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
+  const done = new Promise(ok => { m.onstop = ok; }); let left = document.hidden; const away = () => { if (document.hidden) left = true; }; document.addEventListener('visibilitychange', away); m.start(500); if (src) src.start(); const from = performance.now();
   // a timer, because browsers slow down animation frames in a window that is half covered
   await new Promise(ok => { const clock = setInterval(() => { const t = (performance.now() - from) / 1000; rec.draw(g, Math.min(t, rec.length)); tell(Math.min(1, t / rec.length)); if (left || t >= rec.length) { clearInterval(clock); ok(); } }, 1000 / 30); });
-  m.stop(); await done; document.removeEventListener('visibilitychange', away); return left ? null : new File([new Blob(parts, { type })], `${name}-2026.${type.startsWith('video/mp4') ? 'mp4' : 'webm'}`, { type: type.split(';')[0] });
+  m.stop(); await done; if (x) x.close(); document.removeEventListener('visibilitychange', away); return left ? null : new File([new Blob(parts, { type })], `${name}-2026.${type.startsWith('video/mp4') ? 'mp4' : 'webm'}`, { type: type.split(';')[0] });
 }

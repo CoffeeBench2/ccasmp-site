@@ -1,15 +1,25 @@
-import { get, load, el, date, time } from './feed.js?v=d6c3b50633';
-import { find } from './names.js?v=d6c3b50633';
-import { clean } from './year.js?v=d6c3b50633';
-import { recorder, film } from './recorder.js?v=d6c3b50633';
+import { get, load, el, date, time } from './feed.js?v=6a7175a1fd';
+import { find } from './names.js?v=6a7175a1fd';
+import { clean } from './year.js?v=6a7175a1fd';
+import { recorder, film } from './recorder.js?v=6a7175a1fd';
+import { tune as cut } from './music.js?v=6a7175a1fd';
 
-const $ = s => document.querySelector(s), c = $('#tape'), g = c.getContext('2d', { alpha: false }), bar = $('#at'), play = $('#play'), msg = $('#msg'), still = matchMedia('(prefers-reduced-motion: reduce)');
-let year, names, rec, t = 0, on = false, before = 0, asked = 0, busy = false;
+const $ = s => document.querySelector(s), c = $('#tape'), g = c.getContext('2d', { alpha: false }), bar = $('#at'), play = $('#play'), sound = $('#sound'), msg = $('#msg'), still = matchMedia('(prefers-reduced-motion: reduce)');
+let year, names, rec, t = 0, on = false, before = 0, asked = 0, busy = false, ctx, src, began = 0, mute = false;
 
 function paint() { const w = Math.round(c.clientWidth * Math.min(2, devicePixelRatio || 1)); if (!w || !rec) return; if (c.width !== w) { c.width = w; c.height = Math.round(w * 16 / 9); } g.setTransform(w / rec.W, 0, 0, w / rec.W, 0, 0); rec.draw(g, t); bar.value = t; }
-function step(now) { if (!on) return; t = Math.min(rec.length, t + Math.min(.1, (now - before) / 1000)); before = now; paint(); if (t >= rec.length) set(false); else requestAnimationFrame(step); }
-function set(v) { on = v; play.textContent = on ? 'Pause' : rec && t >= rec.length ? 'Play again' : 'Play'; if (on) { before = performance.now(); requestAnimationFrame(step); } }
-function toggle() { if (!rec) return; if (!on && t >= rec.length) t = 0; set(!on); }
+/** The music follows the paper. Browsers only allow sound after a click, so it waits for one. */
+const tune = r => r.tune ??= cut(r.strip);
+function label() { sound.textContent = ctx && !mute ? 'Mute' : 'Unmute'; }
+function wake() { try { ctx ??= new AudioContext(); ctx.resume(); } catch { /* no sound here */ } label(); }
+function quiet() { if (src) { src.stop(); src = null; } }
+async function hear() {
+  quiet(); if (!on || !ctx || mute) return; const r = rec, b = await tune(r).catch(() => null); if (!b || r !== rec || !on || mute || src || ctx.state !== 'running') return;
+  src = ctx.createBufferSource(); src.buffer = b; src.connect(ctx.destination); began = ctx.currentTime - t; src.start(0, t);
+}
+function step(now) { if (!on) return; t = Math.min(rec.length, src && ctx.state === 'running' ? Math.max(t, ctx.currentTime - began) : t + Math.min(.1, (now - before) / 1000)); before = now; paint(); if (t >= rec.length) set(false); else requestAnimationFrame(step); }
+function set(v) { on = v; play.textContent = on ? 'Pause' : rec && t >= rec.length ? 'Play again' : 'Play'; if (on) { before = performance.now(); requestAnimationFrame(step); hear(); } else quiet(); }
+function toggle() { if (!rec) return; wake(); if (!on && t >= rec.length) t = 0; set(!on); }
 
 /** The same story in words: for screen readers, and for whoever would rather read. */
 function words(s) {
@@ -18,8 +28,9 @@ function words(s) {
 }
 async function open(p, start) {
   const me = ++asked, r = await recorder(p, year, names); if (me !== asked) return; set(false); rec = r; t = 0; bar.max = r.length; words(r.story);
-  $('#whose').textContent = p.crew ? 'The whole server, 2026' : `${p.name}'s 2026`; c.setAttribute('aria-label', `${p.crew ? 'The whole server' : p.name}: the year drawn by a pen on a strip of paper. The same facts are in the list on this page.`); document.querySelectorAll('.year .acts button').forEach(b => { b.disabled = busy; }); play.disabled = false;
-  if (still.matches || !start) t = r.length; paint(); set(start && !still.matches);
+  $('#whose').textContent = p.crew ? 'The whole server, 2026' : `${p.name}'s 2026`; c.setAttribute('aria-label', `${p.crew ? 'The whole server' : p.name}: the year drawn by a pen on a strip of paper. The same facts are in the list on this page.`); document.querySelectorAll('.year .acts button').forEach(b => { b.disabled = busy; }); play.disabled = sound.disabled = false;
+  if (still.matches || !start) t = r.length; paint(); if (still.matches || !start) return;
+  if (ctx && !mute) { await Promise.race([tune(r).catch(() => null), new Promise(ok => setTimeout(ok, 3000))]); if (r !== rec || on || t) return; } set(true);
 }
 /** On a phone the paper is below the form. */
 function view(p) { open(p, true); if (innerWidth < 821) c.scrollIntoView({ block: 'center' }); }
@@ -33,13 +44,13 @@ const name = () => rec.story.crew ? 'coffees-aero-smp' : rec.story.name;
 
 $('#video').addEventListener('click', async e => {
   if (busy) return; busy = true; const b = e.currentTarget, was = b.textContent, mine = rec, n = name(); set(false); b.disabled = true; msg.textContent = `Recording your video. It takes ${Math.round(mine.length)} seconds, keep this page open.`;
-  const f = await film(mine, n, k => { b.textContent = Math.round(k * 100) + '%'; }).catch(() => null); b.textContent = was; b.disabled = busy = false;
+  const f = await film(mine, n, k => { b.textContent = Math.round(k * 100) + '%'; }, await tune(mine).catch(() => null)).catch(() => null); b.textContent = was; b.disabled = busy = false;
   if (f) { save(f); msg.textContent = `Saved as ${f.name}.`; } else msg.textContent = document.hidden || typeof MediaRecorder !== 'undefined' ? "That didn't work. Keep this page open and in front while it records, then try again." : "This browser can't record video. Save the picture instead.";
 });
 $('#picture').addEventListener('click', () => { const o = document.createElement('canvas'); o.width = rec.W; o.height = rec.H; rec.draw(o.getContext('2d'), rec.length); o.toBlob(b => { if (b) save(new File([b], name() + '-2026.png', { type: 'image/png' })); }); });
 $('#link').addEventListener('click', async () => { const u = 'https://ccasmp.com/year.html' + (rec.story.crew ? '' : '?p=' + encodeURIComponent(rec.story.name)); msg.textContent = await navigator.clipboard.writeText(u).then(() => 'Link copied.', () => u); });
-play.addEventListener('click', toggle); c.addEventListener('click', toggle); bar.addEventListener('input', () => { if (!rec) return; set(false); t = +bar.value; paint(); set(false); });
-$('#find').addEventListener('submit', e => { e.preventDefault(); if (year) show($('#who').value); }); $('#all').addEventListener('click', () => { if (!year) return; history.replaceState(null, '', location.pathname); $('#who').value = ''; msg.textContent = ''; open(year.crew, true); });
+play.addEventListener('click', toggle); sound.addEventListener('click', () => { mute = !!ctx && !mute; wake(); if (mute) quiet(); else hear(); }); c.addEventListener('click', toggle); bar.addEventListener('input', () => { if (!rec) return; set(false); t = +bar.value; paint(); set(false); });
+$('#find').addEventListener('submit', e => { e.preventDefault(); wake(); if (year) show($('#who').value); }); $('#all').addEventListener('click', () => { if (!year) return; wake(); history.replaceState(null, '', location.pathname); $('#who').value = ''; msg.textContent = ''; open(year.crew, true); });
 addEventListener('resize', paint); document.addEventListener('visibilitychange', () => { if (document.hidden && on) set(false); });
 
 // year.json is made by hand, the pilots' list every hour: whoever switched their card off since then is left out here too

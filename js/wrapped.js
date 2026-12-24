@@ -1,7 +1,7 @@
-import { get, el, date, time } from './feed.js?v=7a15c3d2b8';
-import { find } from './names.js?v=7a15c3d2b8';
-import { clean } from './year.js?v=7a15c3d2b8';
-import { recorder, film } from './recorder.js?v=7a15c3d2b8';
+import { get, load, el, date, time } from './feed.js?v=7ed704fde8';
+import { find } from './names.js?v=7ed704fde8';
+import { clean } from './year.js?v=7ed704fde8';
+import { recorder, film } from './recorder.js?v=7ed704fde8';
 
 const $ = s => document.querySelector(s), c = $('#tape'), g = c.getContext('2d', { alpha: false }), bar = $('#at'), play = $('#play'), msg = $('#msg'), still = matchMedia('(prefers-reduced-motion: reduce)');
 let year, names, rec, t = 0, on = false, before = 0, asked = 0, busy = false;
@@ -42,8 +42,9 @@ play.addEventListener('click', toggle); c.addEventListener('click', toggle); bar
 $('#find').addEventListener('submit', e => { e.preventDefault(); if (year) show($('#who').value); }); $('#all').addEventListener('click', () => { if (!year) return; history.replaceState(null, '', location.pathname); $('#who').value = ''; msg.textContent = ''; open(year.crew, true); });
 addEventListener('resize', paint); document.addEventListener('visibilitychange', () => { if (document.hidden && on) set(false); });
 
-Promise.all([get('data/year.json'), get('data/names.json').catch(() => ({}))]).then(([f, n]) => {
-  year = clean(f); names = n; $('#names').append(...year.pilots.map(p => { const o = el('option'); o.value = p.name; return o; })); const d = new Date(year.at * 1000).toISOString().slice(0, 10);
+// year.json is made by hand, the pilots' list every hour: whoever switched their card off since then is left out here too
+Promise.all([get('data/year.json'), get('data/names.json').catch(() => ({})), load()]).then(([f, n, now]) => {
+  const here = new Set(now.pilots.map(p => p.name)); year = clean(f); year.pilots = year.pilots.filter(p => here.has(p.name)); names = n; $('#names').append(...year.pilots.map(p => { const o = el('option'); o.value = p.name; return o; })); const d = new Date(year.at * 1000).toISOString().slice(0, 10);
   $('#stamp').textContent = d < '2026-12-31' ? `The recorder runs until 31 December. This is what it had on ${date(d, { day: 'numeric', month: 'long' })}.` : 'The recorder stopped at the end of 2026.';
   const q = new URLSearchParams(location.search).get('p'), p = q && find(year.pilots, q.slice(0, 16)); if (p) { $('#who').value = p.name; view(p); } else { open(year.crew, true); if (q) show(q.slice(0, 16)); }
 }).catch(() => { msg.textContent = "The recorder can't be read right now. Try again in a few minutes."; });

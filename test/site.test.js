@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { clean, current, time, date } from '../js/feed.js';
 import { points, path } from '../js/trail.js';
+import { mul, turn, look, apply } from '../js/mat.js';
+import { gunzipSync } from 'node:zlib';
 import { find, passport } from '../js/names.js';
 import { clean as book, search, holders, easy, lead, held } from '../js/ledger.js';
 import { clean as photos, picture as jpg, step } from '../js/photos.js';
@@ -67,4 +69,15 @@ test('the record book', () => {
   assert.deepEqual(v.map(r => [r.what, r.top[0].name, r.say(r.top[0].value), lead(r)]), [['Most deaths', 'Ann_1', '2 deaths', '1 death ahead of Cat_3'], ['Deepslate Coal Ore', 'Ann_1', '1,500', '1,000 ahead of Bob_2'], ['Dirt', 'Bob_2', '5', 'Shared with Ann_1'], ['Crimson Cog', 'Ann_1', '3', '1 ahead of Bob_2']]);
   assert.deepEqual(holders(v), [{ name: 'Ann_1', count: 3 }]); assert.equal(search(v, 'COAL ann', '').length, 1); assert.equal(search(v, '', 'crafted').length, 1); assert.equal(search(v, 'bob', '').length, 0); assert.equal(search(v, 'ann', '').length, holders(v)[0].count);
   const e = easy(b, 20446); assert.equal(e.length, 6); assert.ok(e.every(held)); assert.notDeepEqual(e, easy(b, 20447)); assert.equal(easy(v, 5).length, 1); assert.equal(easy([], 5).length, 0);
+});
+
+test('the ship turns around its own points and stays in the picture', () => {
+  const at = [11.5, -5.5, .5], near = (a, b) => a.forEach((v, i) => assert.ok(Math.abs(v - b[i]) < 1e-9, `${a} is not ${b}`));
+  near(apply(turn([1, 0, 0], 1.3, at), at), at); near(apply(turn([0, 1, 0], Math.PI / 2), [1, 0, 0]), [0, 0, -1]);
+  near(apply(mul(turn([0, 1, 0], .4), turn([0, 1, 0], -.4)), [3, 4, 5]), [3, 4, 5]);
+  for (const aspect of [.6, 1, 2]) for (const p of [[20, 0, 0], [0, -20, 0], [0, 0, 20], [0, 0, -20]]) assert.ok(apply(look(20, aspect), p).every(v => Math.abs(v) <= 1), `${p} at ${aspect}`);
+  const ship = JSON.parse(readFileSync(new URL('../ship/zeppelin.json', import.meta.url))), bin = gunzipSync(readFileSync(new URL('../ship/zeppelin.bin.gz', import.meta.url)));
+  assert.equal(bin.length % 64, 0); assert.ok(bin.length / 16 < 65536); assert.ok(ship.parts.length < 8);
+  let most = 0; for (let i = 14; i < bin.length; i += 16) most = Math.max(most, bin[i]);
+  assert.equal(most, ship.parts.length);
 });

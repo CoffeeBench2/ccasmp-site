@@ -45,9 +45,8 @@ a:hover { color: var(--ground); }
 .trail .soft { fill: none; stroke: #fff6e6; stroke-width: 15; stroke-opacity: .28; stroke-linecap: round; }
 .trail .core { fill: none; stroke: #fffaf0; stroke-width: 4; stroke-linecap: round; }
 .trail .peg { fill: #fffaf0; stroke: var(--ink); stroke-width: 2; }
-.ship { position: absolute; z-index: 2; width: clamp(120px, 17vw, 232px); left: 0; top: 0; will-change: transform; }
-.ship img { animation: bob 5s ease-in-out infinite; }
-@keyframes bob { 50% { transform: translateY(-9px) rotate(-1.2deg); } }
+.ship { position: absolute; z-index: 2; width: clamp(210px, 27vw, 430px); left: 0; pointer-events: none; top: 0; will-change: transform; }
+.ship canvas, .ship img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
 .tip { position: absolute; z-index: 3; left: 0; top: 0; padding: 7px 12px; background: var(--ink); color: var(--cream); font-size: .95rem; line-height: 1.35; border-radius: 6px; white-space: nowrap; pointer-events: none; opacity: 0; }
 .tip.on { opacity: 1; }
 .legend { position: absolute; z-index: 2; left: max(24px, 50vw - 560px); bottom: 84px; font-size: .95rem; padding: 5px 12px; border-radius: 6px; background: rgb(43 26 16 / .72); max-width: calc(100vw - 48px); }
@@ -153,4 +152,3 @@ code { font: 600 .95em Consolas, "Cascadia Mono", monospace; background: #fffaf0
   :root { --page: calc(100vw - 32px); } .legend { left: 16px; bottom: 74px; } .pass > div { padding: 20px; } .licence .in { grid-template-columns: 1fr; padding: 18px; } .photo { width: 100%; height: 230px; background-size: cover; } .licence header { padding: 11px 18px; } .mrz { padding: 12px 18px; } .top .wrap { padding-block: 6px; } .top nav { gap: 2px 14px; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } button, .btn, .top nav a { transition: background-color .15s, border-color .15s, color .15s; } }
-@media (prefers-reduced-motion: reduce) { .ship img { animation: none; } }

@@ -1,7 +1,7 @@
-import { load, get, GIST, el, entry, time, date, local } from './feed.js?v=7ed704fde8';
-import { face, bust } from './skin.js?v=7ed704fde8';
-import { find, passport } from './names.js?v=7ed704fde8';
-import { clean as book, holders } from './ledger.js?v=7ed704fde8';
+import { load, get, GIST, el, entry, time, date, local } from './feed.js?v=d6c3b50633';
+import { face, bust } from './skin.js?v=d6c3b50633';
+import { find, passport } from './names.js?v=d6c3b50633';
+import { clean as book, holders } from './ledger.js?v=d6c3b50633';
 
 const $ = s => document.querySelector(s), card = $('#licence'), msg = $('#msg'); let pilots = [], held = new Map();
 

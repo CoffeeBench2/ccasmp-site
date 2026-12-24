@@ -1,7 +1,7 @@
-import { get, load, el, date, time } from './feed.js?v=7ed704fde8';
-import { find } from './names.js?v=7ed704fde8';
-import { clean } from './year.js?v=7ed704fde8';
-import { recorder, film } from './recorder.js?v=7ed704fde8';
+import { get, load, el, date, time } from './feed.js?v=d6c3b50633';
+import { find } from './names.js?v=d6c3b50633';
+import { clean } from './year.js?v=d6c3b50633';
+import { recorder, film } from './recorder.js?v=d6c3b50633';
 
 const $ = s => document.querySelector(s), c = $('#tape'), g = c.getContext('2d', { alpha: false }), bar = $('#at'), play = $('#play'), msg = $('#msg'), still = matchMedia('(prefers-reduced-motion: reduce)');
 let year, names, rec, t = 0, on = false, before = 0, asked = 0, busy = false;

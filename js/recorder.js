@@ -1,7 +1,7 @@
 // Draws the flight recorder: paper coming off a brass roller, a pen, and the counter below. One picture is 1080 x 1920, for any moment t.
-import { strip, story, short, ZERO, FULL, STEP } from './year.js?v=7ed704fde8';
-import { bust } from './skin.js?v=7ed704fde8';
-import { date, time } from './feed.js?v=7ed704fde8';
+import { strip, story, short, ZERO, FULL, STEP } from './year.js?v=d6c3b50633';
+import { bust } from './skin.js?v=d6c3b50633';
+import { date, time } from './feed.js?v=d6c3b50633';
 
 const W = 1080, H = 1920, PEN = 1390, INK = '#2b1a10', COFFEE = '#6b4529', RED = '#a8402b', PAPER = '#f7edda', LINE = 'rgb(122 82 51 / .3)', BRASS = '#d79a3c', CREAM = '#f6ebdd';
 const sag = x => -20 * (1 - ((x - 540) / 480) ** 2);       // the pen swings on an arm, so its lines of time are arcs

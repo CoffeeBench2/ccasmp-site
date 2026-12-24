@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b1a10">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://textures.minecraft.net https://gist.githubusercontent.com; connect-src 'self' https://gist.githubusercontent.com; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Pilots of Coffee's Aero SMP</title>
+<meta name="description" content="Look up a pilot licence, see who flew the most and when the server is busiest.">
+<link rel="canonical" href="https://ccasmp.com/pilots.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coffee's Aero SMP">
+<meta property="og:title" content="Pilots of Coffee's Aero SMP">
+<meta property="og:description" content="Look up a pilot licence, see who flew the most and when the server is busiest.">
+<meta property="og:url" content="https://ccasmp.com/pilots.html">
+<meta property="og:image" content="https://ccasmp.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A balloon airship over a forest at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/pilots.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap">
+  <a class="home" href="./"><img src="img/logo.webp" alt="" width="50" height="50">Coffee's Aero SMP</a>
+  <nav aria-label="Main"><a href="join.html">Join</a><a href="pilots.html" aria-current="page">Pilots</a><a href="https://coffeebench2.github.io/aerosmp-wiki/">Wiki</a><a href="https://coffeebench2.github.io/aero-store/">Shop</a><a href="https://discord.gg/AnFUh5vTz6">Discord</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap page">
+  <h1>Pilots</h1>
+  <p class="lead">Type a name to see that pilot's licence.</p>
+  <form class="find" id="find" role="search"><label class="vh" for="who">Player name</label><input id="who" name="p" list="names" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Player name"><datalist id="names"></datalist><button>Show licence</button></form>
+  <p class="msg" id="msg" role="status"></p>
+  <article class="licence" id="licence" hidden aria-label="Pilot licence">
+    <header><span>Coffee's Aero SMP</span><b>PILOT LICENCE</b></header>
+    <div class="in"><canvas class="photo" width="200" height="268" role="img"></canvas><div><h2></h2><p class="lab"></p><dl></dl></div></div>
+    <div class="mrz" aria-hidden="true"></div>
+  </article>
+  <section class="part boards">
+    <div><h2>Most hours this season</h2><ol id="season"></ol></div>
+    <div><h2>Most hours in the past 7 days</h2><ol id="week"></ol></div>
+  </section>
+  <section class="part"><h2>When the server is busiest</h2><p class="lead" id="clock-text"></p><div class="clock" id="clock" role="img"></div><div class="ticks" id="ticks" aria-hidden="true"></div></section>
+  <p class="lab" id="stamp"></p>
+  <p class="lab">Don't want to be on this page? Type <code>/settings</code> in the game and switch off your profile card.</p>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Coffee's Aero SMP is run by players. It is not affiliated with Mojang, Microsoft or the makers of the mods we use.</p>
+  <nav aria-label="More"><a href="https://discord.gg/AnFUh5vTz6">Discord</a><a href="https://coffeebench2.github.io/aerosmp-wiki/">Wiki</a><a href="https://coffeebench2.github.io/aero-store/">Shop</a><a href="https://coffeebench2.github.io/aerosmp-wiki/rules">Rules</a></nav>
+</div></footer>
+</body>
+</html>

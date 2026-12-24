@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { clean, current, time, date } from '../js/feed.js';
 import { points, path } from '../js/trail.js';
 import { find, passport } from '../js/names.js';
+import { clean as book, search, holders, easy, lead, held } from '../js/ledger.js';
+import { clean as photos, picture as jpg, step } from '../js/photos.js';
 import { clean as goods, pick, picture, rows, spurs } from '../js/goods.js';
 
 test('the snapshot fits the pages', () => {
@@ -46,4 +48,23 @@ test('the market', () => {
   const i = (item, price = 2) => ({ item, extra: '', amount: 64, price, left: 1 }), r = rows([i('Red Concrete'), i('Blue Concrete'), i('Light Blue Concrete'), i('Pink Concrete'), i('Green Concrete', 3), i('Glass')]);
   assert.deepEqual(r.map(x => [x.item, x.left, x.kinds?.length]), [['Concrete', 4, 4], ['Green Concrete', 1, undefined], ['Glass', 1, undefined]]);
   assert.equal(spurs(1), '1 spur'); assert.equal(spurs(4096), '4,096 spurs');
+});
+
+test('the gallery shows only what is really a photo', () => {
+  const ok = { id: 7, g: 'a'.repeat(32), w: 1600, h: 900, c: ' At dusk ', n: 'Ann_1', d: '2026-12-24' };
+  assert.deepEqual(photos({ photos: [ok, { ...ok, id: 8, n: undefined, c: '' }] }).map(p => [p.key, p.caption, p.by]), [['p7', 'At dusk', 'Ann_1'], ['p8', 'A photo from the server', null]]);
+  for (const bad of [null, {}, { ...ok, g: '../../evil' }, { ...ok, w: 0 }, { ...ok, d: 'today' }, { ...ok, id: '7"' }]) assert.equal(photos({ photos: [bad] }).length, 0, JSON.stringify(bad));
+  assert.equal(photos(null).length, 0); assert.equal(photos({ photos: [{ ...ok, file: 'https://evil.example/x.webp' }] }, true).length, 0);
+  assert.equal(jpg('/9j/4AA=\n'), 'data:image/jpeg;base64,/9j/4AA='); assert.equal(jpg('<svg onload=x>'), null); assert.equal(jpg(''), null);
+  assert.equal(step(0, -1, 3), 2); assert.equal(step(2, 1, 3), 0);
+  const own = photos(JSON.parse(readFileSync(new URL('../data/gallery.json', import.meta.url))), true); assert.ok(own.length > 0); for (const p of own) readFileSync(new URL('../' + p.file, import.meta.url));
+});
+
+test('the record book', () => {
+  const read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url))), b = book(read('records.json'), read('names.json')).records;
+  assert.ok(b.length > 2000); assert.ok(b.filter(r => r.kind === 'feat').length > 20); assert.ok(b.every(r => r.top.every((t, i) => !i || t.value <= r.top[i - 1].value)));
+  const v = book({ names: ['Ann_1', 'Bob_2', '<b>x</b>', 'Cat_3'], best: { mined: { 'minecraft:deepslate_coal_ore': [0, 1500, 1, 500, 3, 2], 'minecraft:dirt': [1, 5, 0, 5, 3, 1], 'x:evil': [2, 9, 0, 8], '../y': [0, 2, 1, 1] }, crafted: { 'a:b/red_cog': [0, 3, 1, 2, 3, 1] }, custom: { 'minecraft:deaths': [1, 2147483647, 0, 2, 3, 1], 'minecraft:play_time': [0, 9, 1, 8] } } }, { 'a:b/red_cog': 'Crimson Cog' }).records;
+  assert.deepEqual(v.map(r => [r.what, r.top[0].name, r.say(r.top[0].value), lead(r)]), [['Most deaths', 'Ann_1', '2 deaths', '1 death ahead of Cat_3'], ['Deepslate Coal Ore', 'Ann_1', '1,500', '1,000 ahead of Bob_2'], ['Dirt', 'Bob_2', '5', 'Shared with Ann_1'], ['Crimson Cog', 'Ann_1', '3', '1 ahead of Bob_2']]);
+  assert.deepEqual(holders(v), [{ name: 'Ann_1', count: 3 }]); assert.equal(search(v, 'COAL ann', '').length, 1); assert.equal(search(v, '', 'crafted').length, 1); assert.equal(search(v, 'bob', '').length, 0); assert.equal(search(v, 'ann', '').length, holders(v)[0].count);
+  const e = easy(b, 20446); assert.equal(e.length, 6); assert.ok(e.every(held)); assert.notDeepEqual(e, easy(b, 20447)); assert.equal(easy(v, 5).length, 1); assert.equal(easy([], 5).length, 0);
 });

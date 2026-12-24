@@ -1,8 +1,9 @@
-import { load, el, entry, time, date, local } from './feed.js?v=0fe3e5734d';
-import { face, bust } from './skin.js?v=0fe3e5734d';
-import { find, passport } from './names.js?v=0fe3e5734d';
+import { load, get, GIST, el, entry, time, date, local } from './feed.js?v=b7da3c2950';
+import { face, bust } from './skin.js?v=b7da3c2950';
+import { find, passport } from './names.js?v=b7da3c2950';
+import { clean as book, holders } from './ledger.js?v=b7da3c2950';
 
-const $ = s => document.querySelector(s), card = $('#licence'), msg = $('#msg'); let pilots = [];
+const $ = s => document.querySelector(s), card = $('#licence'), msg = $('#msg'); let pilots = [], held = new Map();
 
 function show(q, move) {
   const p = find(pilots, q); msg.textContent = '';
@@ -12,6 +13,7 @@ function show(q, move) {
   const dl = card.querySelector('dl'); dl.replaceChildren();
   entry(dl, 'Hours flown', time(p.total)); entry(dl, 'This season', time(p.season)); entry(dl, 'Past 7 days', time(p.week)); entry(dl, 'Longest flight', p.longest ? time(p.longest) : '-');
   entry(dl, 'First flight', p.first ? date(p.first) : '-'); entry(dl, 'Last landing', p.last ? date(p.last) : '-');
+  const n = held.get(p.name); if (n) { const d = el('div'), v = el('dd'), l = el('a', `${n}, see them`); l.href = 'records.html?q=' + encodeURIComponent(p.name); v.append(l); d.append(el('dt', 'Records held'), v); dl.append(d); }
   card.querySelector('.mrz').replaceChildren(...[...passport(p.name, p.place)].map(c => el('span', c)));
   const c = card.querySelector('canvas'); c.setAttribute('aria-label', `${p.name}'s skin`); bust(c, p.skin, p.slim);
   history.replaceState(null, '', '?p=' + encodeURIComponent(p.name));
@@ -34,7 +36,9 @@ function clock(v) {
   $('#clock-text').textContent = t; $('#clock').setAttribute('aria-label', t);
 }
 
-load().then(f => {
+// no record book is no reason to have no licence
+const records = get(GIST + 'records.json').catch(() => get('data/records.json')).then(f => { held = new Map(holders(book(f).records).map(h => [h.name, h.count])); }).catch(() => {});
+Promise.all([load(), records]).then(([f]) => {
   pilots = f.pilots; $('#names').append(...pilots.map(p => { const o = el('option'); o.value = p.name; return o; }));
   board('#season', 'season'); board('#week', 'week'); if (f.clock) clock(f.clock); else $('#clock').closest('section').remove();
   $('#stamp').textContent = 'Last updated ' + new Date(f.at * 1000).toLocaleString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '.';

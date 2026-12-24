@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b1a10">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://textures.minecraft.net https://gist.githubusercontent.com; connect-src 'self' https://gist.githubusercontent.com; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Gallery - Coffee's Aero SMP</title>
+<meta name="description" content="Airships, factories and landscapes, photographed by the players of Coffee's Aero SMP.">
+<link rel="canonical" href="https://ccasmp.com/gallery.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coffee's Aero SMP">
+<meta property="og:title" content="Gallery - Coffee's Aero SMP">
+<meta property="og:description" content="Airships, factories and landscapes, photographed by the players of Coffee's Aero SMP.">
+<meta property="og:url" content="https://ccasmp.com/gallery.html">
+<meta property="og:image" content="https://ccasmp.com/img/share-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A four-rotor airship above a walking machine in the badlands at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=b7da3c2950">
+<script type="module" src="js/gallery.js?v=b7da3c2950"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap">
+  <a class="home" href="./"><img src="img/logo.webp" alt="" width="50" height="50">Coffee's Aero SMP</a>
+  <nav aria-label="Main"><a href="join.html">Join</a><a href="pilots.html">Pilots</a><a href="records.html">Records</a><a href="market.html">Market</a><a href="gallery.html" aria-current="page">Gallery</a><a href="https://wiki.ccasmp.com/">Wiki</a><a href="https://shop.ccasmp.com/">Shop</a><a href="https://discord.gg/AnFUh5vTz6">Discord</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap page">
+  <h1>Gallery</h1>
+  <p class="lead">Postcards from the server. Every photo here was taken by a player.</p>
+  <p class="msg" id="msg" role="status"></p>
+  <ul class="wall" id="wall"></ul>
+  <section class="part send">
+    <h2>Send yours</h2>
+    <p class="lead">If staff pick your photo, it hangs here with your name on it and 300 spurs land in your mail.</p>
+    <ol class="steps">
+      <li><div><h3>Take it</h3><p>Press <code>F1</code> to hide the hotbar, then <code>F2</code>. The game saves it in the <code>screenshots</code> folder of your modpack.</p></div></li>
+      <li><div><h3>Link your Discord, once</h3><p>Type <code>/discord link</code> in the game. It gives you a code for <code>/link</code> in <a href="https://discord.gg/AnFUh5vTz6">our Discord</a>.</p></div></li>
+      <li><div><h3>Type <code>/gallery</code> in our Discord</h3><p>Attach the photo and write one line about it. Only you see the answer.</p></div></li>
+      <li><div><h3>Check your <code>/mail</code></h3><p>We write to you either way. If it's a no, you get the reason and can send another one.</p></div></li>
+    </ol>
+    <div class="fix">
+      <div><h3>What gets picked</h3><p>Your own build, a good flight, a view, something that went wrong in a funny way. At least 1000 pixels wide, PNG or JPG. Shaders are fine.</p></div>
+      <div><h3>What doesn't</h3><p>Photos with coordinates or private chat in them, or someone else's base if they didn't agree to it. Want one of yours taken down? Ask staff on Discord.</p></div>
+    </div>
+  </section>
+</div>
+<dialog class="big" id="big" aria-labelledby="big-say"><div>
+  <img alt="">
+  <div class="under"><p><b id="big-say"></b><span id="big-by"></span></p>
+    <div class="acts"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button><button type="button" id="shut">Close</button></div></div>
+</div></dialog>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Coffee's Aero SMP is run by players. It is not affiliated with Mojang, Microsoft or the makers of the mods we use.</p>
+  <nav aria-label="More"><a href="https://discord.gg/AnFUh5vTz6">Discord</a><a href="https://wiki.ccasmp.com/">Wiki</a><a href="https://shop.ccasmp.com/">Shop</a><a href="https://wiki.ccasmp.com/rules">Rules</a></nav>
+</div></footer>
+</body>
+</html>

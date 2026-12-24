@@ -1,5 +1,5 @@
-import { load, online, el, entry, date, local } from './feed.js?v=bd468d449d';
-import { points, path } from './trail.js?v=bd468d449d';
+import { load, online, el, entry, date, local } from './feed.js?v=38054d40c6';
+import { points, path } from './trail.js?v=38054d40c6';
 
 const $ = s => document.querySelector(s), hero = $('.hero'), svg = $('.trail'), ship = $('.ship'), tip = $('.tip'), peg = $('.peg');
 

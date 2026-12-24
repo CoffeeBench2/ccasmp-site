@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b1a10">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://textures.minecraft.net https://gist.githubusercontent.com; connect-src 'self' https://gist.githubusercontent.com; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>The player market of Coffee's Aero SMP</title>
+<meta name="description" content="Everything players sell in their own shops on the server, with prices and what is left.">
+<link rel="canonical" href="https://ccasmp.com/market.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coffee's Aero SMP">
+<meta property="og:title" content="The player market of Coffee's Aero SMP">
+<meta property="og:description" content="Everything players sell in their own shops on the server, with prices and what is left.">
+<meta property="og:url" content="https://ccasmp.com/market.html">
+<meta property="og:image" content="https://ccasmp.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A balloon airship over a forest at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=38054d40c6">
+<script type="module" src="js/market.js?v=38054d40c6"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap">
+  <a class="home" href="./"><img src="img/logo.webp" alt="" width="50" height="50">Coffee's Aero SMP</a>
+  <nav aria-label="Main"><a href="join.html">Join</a><a href="pilots.html">Pilots</a><a href="market.html" aria-current="page">Market</a><a href="https://wiki.ccasmp.com/">Wiki</a><a href="https://shop.ccasmp.com/">Shop</a><a href="https://discord.gg/AnFUh5vTz6">Discord</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap page">
+  <h1>Market</h1>
+  <p class="lead">What players sell in their own shops on the server. You pay with the spurs you earn in the game.</p>
+  <form class="find" id="look" role="search"><label class="vh" for="what">Search the market</label><input id="what" type="search" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Item, enchantment or seller"></form>
+  <label class="tick"><input type="checkbox" id="all">Show what is sold out too</label>
+  <p class="msg" id="msg" role="status"></p>
+  <div id="shops"></div>
+  <section class="part fix">
+    <div><h3>Buying something</h3><p>Go to the player's shop in the game and click the vendor. "9 left" means you can buy it nine more times. Can't find it? Ask the seller on <a href="https://discord.gg/AnFUh5vTz6">Discord</a>.</p></div>
+    <div><h3>What the coins are worth</h3><p>A bevel is 8 spurs, a sprocket 16, a cog 64, a crown 512 and a sun 4,096.</p></div>
+    <div><h3>Selling something</h3><p>Put an item and a price in your vendor. It joins this list at the next update. We never show where a shop is.</p></div>
+    <div><h3>Don't want to be here?</h3><p>Type <code>/discord settings</code> in the game and switch off your cards. Your shop and your pilot licence leave the site at the next update.</p></div>
+  </section>
+  <p class="lab" id="stamp"></p>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Coffee's Aero SMP is run by players. It is not affiliated with Mojang, Microsoft or the makers of the mods we use.</p>
+  <nav aria-label="More"><a href="https://discord.gg/AnFUh5vTz6">Discord</a><a href="https://wiki.ccasmp.com/">Wiki</a><a href="https://shop.ccasmp.com/">Shop</a><a href="https://wiki.ccasmp.com/rules">Rules</a></nav>
+</div></footer>
+</body>
+</html>

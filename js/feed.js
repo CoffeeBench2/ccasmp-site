@@ -1,6 +1,6 @@
 // The server's own numbers. They come from players' names among others, so they only ever reach the page as text.
-const GIST = 'https://gist.githubusercontent.com/CoffeeBench2/f28a3571c35d9db76e1d2ae96103e9ab/raw/';
-const get = async url => { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); };
+export const GIST = 'https://gist.githubusercontent.com/CoffeeBench2/f28a3571c35d9db76e1d2ae96103e9ab/raw/';
+export const get = async url => { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); };
 
 /** The feed the server publishes, or the copy that ships with the site while there is none. */
 export const load = async () => clean(await get(GIST + 'site.json').catch(() => get('data/site.json')));

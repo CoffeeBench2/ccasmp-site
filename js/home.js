@@ -21,7 +21,7 @@ fetch('https://gist.githubusercontent.com/CoffeeBench2/f28a3571c35d9db76e1d2ae96
 let at = [], days = [];
 function draw() {
   const W = hero.clientWidth, H = hero.clientHeight, s = ship.offsetWidth, end = W - s * 1.02 - Math.max(8, (W - 1240) / 2);
-  const top = $('.say').offsetTop + $('.say').offsetHeight + s * .42, low = H - 150;       // the ship stays under the text and above the ticket
+  const top = $('.say').offsetTop + $('.say').offsetHeight + s * (W < 700 ? .84 : .42), low = H - 150;   // under the text (beside it on a wide screen) and above the ticket
   at = points(days.map(d => d.pilots), end + 20, Math.max(60, low - Math.min(top, low - 60))).map(([x, y]) => [x - 20, y + Math.min(top, low - 60)]);
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.querySelectorAll('path').forEach(p => p.setAttribute('d', path(at)));

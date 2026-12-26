@@ -1,7 +1,7 @@
 // A pilot's 2026 as a paper strip: what is on it, where, and where the pen is. No drawing here.
-import { time, date } from './feed.js?v=3f1a506970';
-import { pretty } from './ledger.js?v=3f1a506970';
-import { picture } from './goods.js?v=3f1a506970';
+import { time, date } from './feed.js?v=974366c042';
+import { pretty } from './ledger.js?v=974366c042';
+import { picture } from './goods.js?v=974366c042';
 
 const NAME = /^\w{3,16}$/, SKIN = /^[0-9a-f]{40,64}$/, DAY = /^\d{4}-\d\d-\d\d$/, ID = /^[a-z0-9_.-]+:[a-z0-9_./-]+$/;
 const num = v => Number.isFinite(v) && v >= 0 ? v : 0, n = v => v.toLocaleString('en'), many = (v, one, more) => `${n(v)} ${v === 1 ? one : more}`;

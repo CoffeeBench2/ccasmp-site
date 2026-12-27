@@ -1,5 +1,5 @@
-import { get, GIST, el, date } from './feed.js?v=974366c042';
-import { clean, picture, step } from './photos.js?v=974366c042';
+import { get, GIST, el, date } from './feed.js?v=a4346f64d5';
+import { clean, picture, step } from './photos.js?v=a4346f64d5';
 
 const $ = s => document.querySelector(s), wall = $('#wall'), big = $('#big'), RAW = 'https://gist.githubusercontent.com/CoffeeBench2/'; let photos = [], at = 0;
 

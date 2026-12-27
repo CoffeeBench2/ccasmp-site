@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2b1a10">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://textures.minecraft.net https://gist.githubusercontent.com; connect-src 'self' https://gist.githubusercontent.com; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://textures.minecraft.net https://gist.githubusercontent.com; connect-src 'self' https://gist.githubusercontent.com https://api.modrinth.com https://api.curse.tools; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Coffee's Aero SMP</title>
 <meta name="description" content="A Minecraft server for Create: Aeronautics. Build a ship out of blocks, then fly it. Join at play.ccasmp.com.">
@@ -22,9 +22,9 @@
 <link rel="icon" href="img/logo.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="css/site.css?v=974366c042">
-<script type="module" src="js/home.js?v=974366c042"></script>
-<script type="module" src="js/yearend.js?v=974366c042"></script>
+<link rel="stylesheet" href="css/site.css?v=a4346f64d5">
+<script type="module" src="js/home.js?v=a4346f64d5"></script>
+<script type="module" src="js/yearend.js?v=a4346f64d5"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -81,7 +81,7 @@
 
   <section class="part ringed">
     <h2>From the server log</h2>
-    <dl class="log" id="log"></dl>
+    <dl class="log" id="log"><div class="wide" id="downloads" hidden><dt>Modpack downloads so far</dt><dd></dd></div></dl>
     <p class="lead">Fly with us already? <a href="pilots.html">Look up your pilot licence</a>.</p>
   </section>
 

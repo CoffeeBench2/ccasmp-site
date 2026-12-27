@@ -73,8 +73,9 @@ figcaption { margin-top: 10px; color: var(--coffee); font-size: .95rem; }
 .crash { display: grid; grid-template-columns: 1fr 330px; gap: 34px 56px; align-items: end; border-top: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); padding: 44px 0; }
 .crash figure img { rotate: 2.2deg; margin: -84px 0; } 
 
-.log { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 26px; margin-top: 28px; }
+.log { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 26px; margin-top: 28px; }
 .log div { border-bottom: 1.5px solid var(--line); padding-bottom: 10px; } .log dt { color: var(--coffee); font-weight: 500; } .log dd { margin: 0; font-size: 1.75rem; font-weight: 600; line-height: 1.25; }
+.log .wide { grid-column: span 2; } .log .wide dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; } .log small { font-size: 1rem; font-weight: 400; color: var(--coffee); }
 .ringed { position: relative; } .ringed::before { content: ""; position: absolute; right: -70px; top: -110px; width: 280px; height: 280px; background: url("../img/ring.webp"); pointer-events: none; }
 .ringed > * { position: relative; }
 

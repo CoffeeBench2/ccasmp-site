@@ -10,6 +10,7 @@ import { clean as book, search, holders, easy, lead, held } from '../js/ledger.j
 import { clean as photos, picture as jpg, step } from '../js/photos.js';
 import { clean as goods, pick, picture, rows, spurs } from '../js/goods.js';
 
+import { downloads, higher } from '../js/counts.js';
 import { from } from '../js/music.js';
 import { drawing } from '../js/yearend.js';
 import { clean as year, story, strip, curve } from '../js/year.js';
@@ -100,4 +101,12 @@ test('the pen in the menu stops after 31 December', () => { assert.ok(drawing(ne
 test('the beat drops with the pen, and the song is long enough for everybody', () => {
   const y = year(JSON.parse(readFileSync(new URL('../data/year.json', import.meta.url))));
   for (const p of [y.crew, ...y.pilots]) { const l = strip(story(p, y)), a = from(l), tr = l.items.find(i => i.kind === 'trace'); assert.ok(a > 0 && a + l.length < 40, `${p.name} ${a} ${l.length}`); if (tr) assert.ok(Math.abs(l.pos(6 - a) - tr.top) < 1, p.name); }
+});
+
+test('modpack downloads: both sites added up, and a site that is down keeps the shipped number', async t => {
+  assert.equal(higher(5, 9), 9); assert.equal(higher(5, '9'), 5); assert.equal(higher(undefined, -1), 0);
+  const seen = [], real = globalThis.fetch; t.after(() => { globalThis.fetch = real; });
+  const answer = { 'data/downloads.json': { modrinth: 10, curseforge: 5 }, 'https://api.modrinth.com/v2/project/itRevGSz': { downloads: 12 } };
+  globalThis.fetch = async url => ({ ok: url in answer, status: 503, json: async () => answer[url] });
+  await downloads(n => seen.push(n.all)); assert.deepEqual(seen, [15, 17]);
 });

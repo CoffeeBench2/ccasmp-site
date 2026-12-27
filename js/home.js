@@ -1,6 +1,7 @@
-import { load, online, el, entry, date, local } from './feed.js?v=974366c042';
-import { ship3d } from './ship3d.js?v=974366c042';
-import { points, path } from './trail.js?v=974366c042';
+import { load, online, el, entry, date, local } from './feed.js?v=a4346f64d5';
+import { ship3d } from './ship3d.js?v=a4346f64d5';
+import { points, path } from './trail.js?v=a4346f64d5';
+import { downloads } from './counts.js?v=a4346f64d5';
 
 const $ = s => document.querySelector(s), hero = $('.hero'), svg = $('.trail'), ship = $('.ship'), tip = $('.tip'), peg = $('.peg');
 
@@ -18,6 +19,11 @@ fetch('https://gist.githubusercontent.com/CoffeeBench2/f28a3571c35d9db76e1d2ae96
   $('#bill span').textContent = have >= goal ? `${month}'s bill is paid: ${usd(have)} of ${usd(goal)}. Thank you!` : `${month}'s bill so far: ${usd(have)} of ${usd(goal)}`;
   $('#bill i').style.setProperty('--full', Math.min(100, 100 * have / goal) + '%'); $('#bill').hidden = false;
 }).catch(() => {});
+
+downloads(n => {
+  const say = v => v.toLocaleString('en');
+  $('#downloads dd').replaceChildren(say(n.all), el('small', `${say(n.modrinth)} on Modrinth, ${say(n.curseforge)} on CurseForge`)); $('#downloads').hidden = false;
+});
 
 // A ship from the server, block for block. A browser without 3D gets a still of it.
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -81,7 +87,8 @@ Promise.all([load(), online(), craft]).then(([f, live, paint]) => {
 
   // an empty server is shown by its usual day instead
   $('#stub-lab').textContent = live ? 'On board right now' : 'Past 7 days'; $('#stub-num').textContent = live || avg; $('#stub-sub').textContent = live ? (live === 1 ? 'pilot' : 'pilots') : 'pilots a day';
-  const log = $('#log'); entry(log, 'Pilots signed in so far', f.signed.toLocaleString('en')); entry(log, `Hours flown in season ${f.season}`, f.hours.toLocaleString('en'));
+  const log = document.createDocumentFragment(); entry(log, 'Pilots signed in so far', f.signed.toLocaleString('en')); entry(log, `Hours flown in season ${f.season}`, f.hours.toLocaleString('en'));
   entry(log, `Best day of the past ${days.length}`, `${best.pilots} pilots`);
   if (f.clock) entry(log, 'Busiest around, your time', local(f.clock.indexOf(Math.max(...f.clock))));
-}).catch(() => { document.querySelector('.stub').remove(); document.querySelector('.pass').style.gridTemplateColumns = '1fr'; $('#log').replaceWith(el('p', "The server log can't be read right now. Try again in a few minutes.", 'lead')); });
+  $('#log').prepend(log);
+}).catch(() => { document.querySelector('.stub').remove(); document.querySelector('.pass').style.gridTemplateColumns = '1fr'; $('#log').before(el('p', "The server log can't be read right now. Try again in a few minutes.", 'lead')); });

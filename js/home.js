@@ -1,7 +1,8 @@
-import { load, online, el, entry, date, local } from './feed.js?v=31c9147f67';
-import { ship3d } from './ship3d.js?v=31c9147f67';
-import { points, path } from './trail.js?v=31c9147f67';
-import { downloads } from './counts.js?v=31c9147f67';
+import { load, online, el, entry, date, local } from './feed.js?v=a5416ec3d7';
+import { ship3d } from './ship3d.js?v=a5416ec3d7';
+import { points, path } from './trail.js?v=a5416ec3d7';
+import { visits } from './visits.js?v=a5416ec3d7';
+import { downloads } from './counts.js?v=a5416ec3d7';
 
 const $ = s => document.querySelector(s), hero = $('.hero'), svg = $('.trail'), ship = $('.ship'), tip = $('.tip'), peg = $('.peg');
 
@@ -24,6 +25,8 @@ downloads(n => {
   const say = v => v.toLocaleString('en');
   $('#downloads dd').replaceChildren(say(n.all), el('small', `${say(n.modrinth)} on Modrinth, ${say(n.curseforge)} on CurseForge`)); $('#downloads').hidden = false;
 });
+
+visits((people, since) => { $('#visits dd').replaceChildren(people.toLocaleString('en'), el('small', 'since ' + date(since))); $('#visits').hidden = false; });
 
 // A ship from the server, block for block. A browser without 3D gets a still of it.
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;

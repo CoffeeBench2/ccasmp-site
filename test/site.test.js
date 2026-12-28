@@ -11,6 +11,7 @@ import { clean as photos, picture as jpg, step } from '../js/photos.js';
 import { clean as goods, pick, picture, rows, spurs } from '../js/goods.js';
 
 import { downloads, higher } from '../js/counts.js';
+import { knock, visits } from '../js/visits.js';
 import { from } from '../js/music.js';
 import { drawing } from '../js/yearend.js';
 import { clean as year, story, strip, curve } from '../js/year.js';
@@ -109,4 +110,10 @@ test('modpack downloads: both sites added up, and a site that is down keeps the 
   const answer = { 'data/downloads.json': { modrinth: 10, curseforge: 5 }, 'https://api.modrinth.com/v2/project/itRevGSz': { downloads: 12 } };
   globalThis.fetch = async url => ({ ok: url in answer, status: 503, json: async () => answer[url] });
   await downloads(n => seen.push(n.all)); assert.deepEqual(seen, [15, 17]);
+});
+
+test('visitor counter: once a day per browser, and hidden until it says something', async t => {
+  assert.equal(knock(null, '2026-12-28'), 'new'); assert.equal(knock('2026-12-27', '2026-12-28'), 'back'); assert.equal(knock('2026-12-28', '2026-12-28'), null);
+  const seen = [], tell = people => t.mock.method(globalThis, 'fetch', async () => ({ json: async () => ({ people, since: '2026-12-28' }) }));
+  tell(99); await visits(n => seen.push(n)); tell(100); await visits(n => seen.push(n)); assert.deepEqual(seen, [100]);
 });

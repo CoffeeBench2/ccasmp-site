@@ -117,3 +117,9 @@ test('visitor counter: once a day per browser, and hidden until it says somethin
   const seen = [], tell = people => t.mock.method(globalThis, 'fetch', async () => ({ json: async () => ({ people, since: '2026-12-28' }) }));
   tell(99); await visits(n => seen.push(n)); tell(100); await visits(n => seen.push(n)); assert.deepEqual(seen, [100]);
 });
+
+test('every page may reach the visitor counter it loads', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs'), root = new URL('../', import.meta.url);
+  const pages = readdirSync(root).filter(f => f.endsWith('.html')); assert.ok(pages.length >= 9);
+  for (const f of pages) { const s = readFileSync(new URL(f, root), 'utf8'); assert.match(s, /js\/visits\.js/, f); assert.match(s, /connect-src[^;]*https:\/\/count\.ccasmp\.com/, f); }
+});

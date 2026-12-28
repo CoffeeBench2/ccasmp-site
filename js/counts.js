@@ -1,5 +1,5 @@
 // How often the modpack was downloaded, from both sites it is on.
-import { get } from './feed.js?v=a4346f64d5';
+import { get } from './feed.js?v=31c9147f67';
 
 const FROM = {
   modrinth: ['https://api.modrinth.com/v2/project/itRevGSz', d => d.downloads],

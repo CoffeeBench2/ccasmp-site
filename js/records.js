@@ -1,7 +1,7 @@
-import { get, GIST, load as site, el } from './feed.js?v=227f260261';
-import { face } from './skin.js?v=227f260261';
-import { picture } from './goods.js?v=227f260261';
-import { clean, search, holders, easy, lead, KINDS } from './ledger.js?v=227f260261';
+import { get, GIST, load as site, el } from './feed.js?v=b7d4683360';
+import { face } from './skin.js?v=b7d4683360';
+import { picture } from './goods.js?v=b7d4683360';
+import { clean, search, holders, easy, lead, KINDS } from './ledger.js?v=b7d4683360';
 
 const $ = s => document.querySelector(s), q = $('#what'), PAGE = 40; let records = [], skins = new Map(), kind = '', shown = PAGE;
 

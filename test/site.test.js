@@ -13,6 +13,7 @@ import { clean as goods, pick, picture, rows, spurs } from '../js/goods.js';
 import { downloads, higher } from '../js/counts.js';
 import { knock, visits } from '../js/visits.js';
 import { from } from '../js/music.js';
+import { clean as red, deeds } from '../js/codered.js';
 import { drawing } from '../js/yearend.js';
 import { clean as year, story, strip, curve } from '../js/year.js';
 
@@ -122,4 +123,12 @@ test('every page may reach the visitor counter it loads', async () => {
   const { readdirSync, readFileSync } = await import('node:fs'), root = new URL('../', import.meta.url);
   const pages = readdirSync(root).filter(f => f.endsWith('.html')); assert.ok(pages.length >= 9);
   for (const f of pages) { const s = readFileSync(new URL(f, root), 'utf8'); assert.match(s, /js\/visits\.js/, f); assert.match(s, /connect-src[^;]*https:\/\/count\.ccasmp\.com/, f); }
+});
+
+test('Code Red scores', () => {
+  const c = red({ baron: 'Good_One', board: [['Good_One', 312, 3, 1.5, 2], ['<img>', 900, 1, 0, 0], ['No_Score', 0, 1, 0, 0], 'x'], last: { at: 1767360000, best: [['Good_One', 120, 31, 'x', -4]] } });
+  assert.deepEqual(c.board, [{ name: 'Good_One', score: 312, number: 3, finals: 1.5, breaks: 2 }]); assert.equal(c.baron, 'Good_One');
+  assert.deepEqual(c.last.best, [{ name: 'Good_One', score: 120, number: 31, finals: 0, breaks: 0 }]);
+  assert.deepEqual(red({ baron: '<b>', board: 4 }), { baron: null, board: [], last: null });
+  assert.equal(deeds(c.board[0]), '1.5 final hits, 2 charges broken'); assert.equal(deeds({ finals: 1, breaks: 1 }), '1 final hit, 1 charge broken'); assert.equal(deeds({ finals: 0, breaks: 0 }), '');
 });

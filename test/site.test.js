@@ -126,9 +126,9 @@ test('every page may reach the visitor counter it loads', async () => {
 });
 
 test('Code Red scores', () => {
-  const c = red({ baron: 'Good_One', board: [['Good_One', 312, 3, 1.5, 2], ['<img>', 900, 1, 0, 0], ['No_Score', 0, 1, 0, 0], 'x'], last: { at: 1767360000, best: [['Good_One', 120, 31, 'x', -4]] } });
-  assert.deepEqual(c.board, [{ name: 'Good_One', score: 312, number: 3, finals: 1.5, breaks: 2 }]); assert.equal(c.baron, 'Good_One');
+  const c = red({ holder: 'Good_One', board: [['Good_One', 312, 3, 1.5, 2], ['<img>', 900, 1, 0, 0], ['No_Score', 0, 1, 0, 0], 'x'], last: { at: 1767360000, best: [['Good_One', 120, 31, 'x', -4]] } });
+  assert.deepEqual(c.board, [{ name: 'Good_One', score: 312, number: 3, finals: 1.5, breaks: 2 }]); assert.equal(c.holder, 'Good_One');
   assert.deepEqual(c.last.best, [{ name: 'Good_One', score: 120, number: 31, finals: 0, breaks: 0 }]);
-  assert.deepEqual(red({ baron: '<b>', board: 4 }), { baron: null, board: [], last: null });
+  assert.deepEqual(red({ holder: '<b>', board: 4 }), { holder: null, board: [], last: null });
   assert.equal(deeds(c.board[0]), '1.5 final hits, 2 charges broken'); assert.equal(deeds({ finals: 1, breaks: 1 }), '1 final hit, 1 charge broken'); assert.equal(deeds({ finals: 0, breaks: 0 }), '');
 });

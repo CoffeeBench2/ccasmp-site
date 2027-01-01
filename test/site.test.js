@@ -123,3 +123,15 @@ test('every page may reach the visitor counter it loads', async () => {
   const pages = readdirSync(root).filter(f => f.endsWith('.html')); assert.ok(pages.length >= 9);
   for (const f of pages) { const s = readFileSync(new URL(f, root), 'utf8'); assert.match(s, /js\/visits\.js/, f); assert.match(s, /connect-src[^;]*https:\/\/count\.ccasmp\.com/, f); }
 });
+
+import { returned, valid } from '../js/gift.js';
+import { PRIZES, TIERS } from '../js/prizes.js';
+test('gift: only an answer to our own login counts', () => {
+  const kept = { proof: 'P', state: 'S' };
+  assert.deepEqual(returned('?code=C&state=S', kept), { code: 'C', verifier: 'P' }); assert.deepEqual(returned('?error=access_denied&state=S', kept), { no: true });
+  assert.equal(returned('?code=C&state=X', kept), null); assert.equal(returned('?code=C&state=S', null), null); assert.equal(returned('', kept), null);
+});
+test('gift: four known prizes, every prize has a picture to draw', () => {
+  assert.ok(valid([0, 20, 3, 17])); for (const bad of [null, [1, 2, 3], [0, 1, 2, 99], ['0', 1, 2, 3]]) assert.ok(!valid(bad));
+  assert.equal(PRIZES.length, 21); assert.ok(PRIZES.every(p => TIERS[p[3]])); assert.equal(TIERS.reduce((a, t) => a + t[1], 0), 100);
+});

@@ -1,6 +1,6 @@
 // The New Year crate in 3D: a Create line with a belt and a mechanical arm, made from the game's own block models (ccasmp-gift/mesh.py).
 // gift3d(canvas) -> { deal(prizes, onDrop), finish(), stop() }. Throws where WebGL is missing.
-import { mul, turn } from './mat.js?v=32c7e8dfb5';
+import { mul, turn } from './mat.js?v=dbaa5f863a';
 
 const VERT = `
 attribute vec3 p; attribute vec2 t; attribute vec3 n; attribute float s, g;

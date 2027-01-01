@@ -1,5 +1,5 @@
-import { get, GIST, load as site, el } from './feed.js?v=79bea7cf9e';
-import { face } from './skin.js?v=79bea7cf9e';
+import { get, GIST, load as site, el } from './feed.js?v=755a28acc9';
+import { face } from './skin.js?v=755a28acc9';
 
 const NAME = /^\w{3,16}$/, whole = v => Number.isInteger(v) && v >= 0 ? v : 0, day = at => new Date(at * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
 const rows = l => (Array.isArray(l) ? l : []).filter(r => Array.isArray(r) && NAME.test(r[0]) && whole(r[1])).map(r => ({ name: r[0], score: r[1], number: whole(r[2]), finals: Number.isFinite(r[3]) && r[3] > 0 ? r[3] : 0, breaks: whole(r[4]) }));

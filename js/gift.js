@@ -1,8 +1,8 @@
 // The New Year gift: 100 spurs and four random things for everyone. Log in with Discord, have it linked to your player, then
 // draw, once (gift.ccasmp.com checks, draws and remembers).
 // Comes up by itself once per browser, after that a small button stays until the gift is open or the days are over.
-import { el } from './feed.js?v=755a28acc9';
-import { PRIZES, TIERS, SPURS } from './prizes.js?v=755a28acc9';
+import { el } from './feed.js?v=b950ed3e57';
+import { PRIZES, TIERS, SPURS } from './prizes.js?v=b950ed3e57';
 
 const DESK = 'https://gift.ccasmp.com', APP = '1517632316690661448', UNTIL = Date.UTC(2027, 0, 4);      // the end of 3 January, UTC
 const LOCAL = typeof location !== 'undefined' && location.hostname === 'localhost', TRY = LOCAL && new URLSearchParams(location.search).get('gift');
@@ -95,7 +95,7 @@ async function show() {
   if (box) return; build(); box.showModal(); store('gift-seen', '1'); tag();
   const mine = TRY ? null : (() => { try { return JSON.parse(store('gift-mine')); } catch { return null; } })();
   state = ''; valid(mine) ? open(mine, true) : store('gift-ticket') && !TRY ? (talk('One moment', 'We are looking for your crate.'), look()) : ask();
-  try { const { gift3d } = await import('./gift3d.js?v=755a28acc9'); const c = $('canvas'); if (c) { const s = await gift3d(c); if (!box) return s.stop(); scene = s; if (stage) stage(); } }
+  try { const { gift3d } = await import('./gift3d.js?v=b950ed3e57'); const c = $('canvas'); if (c) { const s = await gift3d(c); if (!box) return s.stop(); scene = s; if (stage) stage(); } }
   catch { box?.classList.add('still'); scene = null; if (stage) stage(); stage = null; }
 }
 

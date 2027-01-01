@@ -208,3 +208,11 @@ code { font: 600 .95em Consolas, "Cascadia Mono", monospace; background: #fffaf0
   .gift dl { grid-template-columns: 1fr; gap: 2px; } .gift dd { margin-bottom: 8px; } .gift .do .btn, .gift .do > button:not(.plain) { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .gift .in > * { animation: none; } }
+
+/* Map */
+.chart { position: relative; margin-top: 4px; border: 6px solid #fffaf0; border-radius: 4px; box-shadow: 0 2px 4px rgb(91 58 32 / .3), 0 14px 30px rgb(91 58 32 / .22); background: #1c120b; }
+.chart canvas { display: block; width: 100%; height: min(72svh, 760px); min-height: 340px; touch-action: none; cursor: grab; } .chart canvas.held { cursor: grabbing; }
+.chart .at { position: absolute; left: 12px; bottom: 12px; padding: 5px 12px; border-radius: 6px; background: rgb(43 26 16 / .82); color: var(--cream); font-weight: 500; font-variant-numeric: tabular-nums; white-space: pre; pointer-events: none; }
+.chart .zoom { position: absolute; right: 12px; bottom: 12px; display: grid; gap: 8px; } .chart .zoom button { width: 44px; padding: 0; font-size: 1.5rem; display: grid; place-content: center; }
+.places { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 12px; } .places p { margin-right: 4px; font-weight: 500; } .places button { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--coffee); } .places button:hover { background: var(--ink); color: var(--cream); }
+@media (max-width: 560px) { .chart canvas { height: 62svh; } }

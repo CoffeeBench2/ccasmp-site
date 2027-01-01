@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { clean, current, time, date } from '../js/feed.js';
 import { points, path } from '../js/trail.js';
 import { mul, turn, look, apply } from '../js/mat.js';
@@ -143,4 +143,14 @@ test('Code Red scores', () => {
   assert.deepEqual(c.last.best, [{ name: 'Good_One', score: 120, number: 31, finals: 0, breaks: 0 }]);
   assert.deepEqual(red({ holder: '<b>', board: 4 }), { holder: null, board: [], last: null });
   assert.equal(deeds(c.board[0]), '1.5 final hits, 2 charges broken'); assert.equal(deeds({ finals: 1, breaks: 1 }), '1 final hit, 1 charge broken'); assert.equal(deeds({ finals: 0, breaks: 0 }), '');
+});
+
+test('map: the block under the pointer stays there, places are read, links open', async () => {
+  const m = await import('../js/map.js'), v = { x: -1035, z: -1799, zoom: .06 }, n = m.zoomAt(v, 100, 200, 800, 600, .3);
+  assert.ok(Math.abs((n.x + (100 - 400) / n.zoom) - (v.x + (100 - 400) / v.zoom)) < 1e-6);
+  assert.deepEqual(m.parsePlace('x -1035, z -1799'), { x: -1035, z: -1799 }); assert.deepEqual(m.parsePlace('-1035 72 -1799'), { x: -1035, z: -1799 }); assert.equal(m.parsePlace('spawn'), null);
+  assert.deepEqual(m.readHash('#100,-200,0.5'), { x: 100, z: -200, zoom: .5 }); assert.equal(m.readHash('#<b>'), null); assert.equal(m.readHash('#99999,0,1').x, m.BORDER);
+  const info = JSON.parse(readFileSync(new URL('../map/map.json', import.meta.url)));
+  assert.equal(m.level(info.levels, 1), 0); assert.equal(m.level(info.levels, .02), 3);
+  info.levels.forEach((s, l) => { for (let y = 0; y < s.rows; y++) for (let x = 0; x < s.cols; x++) assert.equal(existsSync(new URL(`../map/${l}_${x}_${y}.webp`, import.meta.url)), !s.none.includes(`${x}_${y}`)); });
 });

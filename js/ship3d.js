@@ -1,5 +1,5 @@
 // Draws a ship built from the game's own block models (made by site-render/web.py). Plain WebGL: one mesh, one texture.
-import { mul, turn, look } from './mat.js?v=755a28acc9';
+import { mul, turn, look } from './mat.js?v=b950ed3e57';
 
 const VERT = `
 attribute vec3 p; attribute vec2 t; attribute vec3 n; attribute float s, g;

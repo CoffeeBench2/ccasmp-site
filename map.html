@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b1a10">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://textures.minecraft.net https://gist.githubusercontent.com; connect-src 'self' https://gist.githubusercontent.com https://count.ccasmp.com https://gift.ccasmp.com; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Map - Coffee's Aero SMP</title>
+<meta name="description" content="See the whole Season 3 world of Coffee's Aero SMP from above, and find your way by coordinates.">
+<link rel="canonical" href="https://ccasmp.com/map.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coffee's Aero SMP">
+<meta property="og:title" content="Map - Coffee's Aero SMP">
+<meta property="og:description" content="See the whole Season 3 world of Coffee's Aero SMP from above, and find your way by coordinates.">
+<meta property="og:url" content="https://ccasmp.com/map.html">
+<meta property="og:image" content="https://ccasmp.com/img/share-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A four-rotor airship above a walking machine in the badlands at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=b950ed3e57">
+<script type="module" src="js/map.js?v=b950ed3e57"></script>
+<script type="module" src="js/yearend.js?v=b950ed3e57"></script>
+<script type="module" src="js/visits.js?v=b950ed3e57"></script>
+<script type="module" src="js/gift.js?v=b950ed3e57"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap">
+  <a class="home" href="./"><img src="img/logo.webp" alt="" width="50" height="50">Coffee's Aero SMP</a>
+  <nav aria-label="Main"><a href="join.html">Join</a><a href="pilots.html">Pilots</a><a href="year.html">My 2026</a><a href="records.html">Records</a><a href="market.html">Market</a><a href="map.html" aria-current="page">Map</a><a href="gallery.html">Gallery</a><a href="https://wiki.ccasmp.com/">Wiki</a><a href="https://shop.ccasmp.com/">Shop</a><a href="https://discord.gg/AnFUh5vTz6">Discord</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap page">
+  <h1>Map</h1>
+  <p class="lead">The Season 3 world from above. Drag to move, scroll or pinch to zoom.</p>
+  <form class="find" id="find"><label class="vh" for="place">Coordinates</label><input id="place" name="place" type="text" inputmode="text" autocomplete="off" placeholder="x z, like -1035 -1799"><button type="submit">Go there</button></form>
+  <p class="msg" id="msg" role="status"></p>
+  <div class="chart" id="map">
+    <canvas tabindex="0" role="img" aria-label="Map of the Season 3 world. Arrow keys move it, plus and minus zoom."></canvas>
+    <p class="at" id="at"></p>
+    <div class="zoom"><button type="button" id="in" aria-label="Zoom in">+</button><button type="button" id="out" aria-label="Zoom out">−</button></div>
+  </div>
+  <div class="places"><p>Jump to</p><button type="button" data-place="Spawn">Spawn</button><button type="button" data-place="Arena">Arena</button><button type="button" data-place="Crash site">Crash site</button></div>
+  <p class="lab">Mapped on <span id="when"></span>. Dark land inside the brass line is not mapped yet.</p>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Coffee's Aero SMP is run by players. It is not affiliated with Mojang, Microsoft or the makers of the mods we use.</p>
+  <nav aria-label="More"><a href="https://discord.gg/AnFUh5vTz6">Discord</a><a href="https://wiki.ccasmp.com/">Wiki</a><a href="https://shop.ccasmp.com/">Shop</a><a href="https://wiki.ccasmp.com/rules">Rules</a><a href="/privacy">Privacy</a></nav>
+</div></footer>
+</body>
+</html>

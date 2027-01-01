@@ -1,8 +1,8 @@
-import { load, online, el, entry, date, local } from './feed.js?v=dbaa5f863a';
-import { ship3d } from './ship3d.js?v=dbaa5f863a';
-import { points, path } from './trail.js?v=dbaa5f863a';
-import { visits } from './visits.js?v=dbaa5f863a';
-import { downloads } from './counts.js?v=dbaa5f863a';
+import { load, online, el, entry, date, local } from './feed.js?v=01db155ad8';
+import { ship3d } from './ship3d.js?v=01db155ad8';
+import { points, path } from './trail.js?v=01db155ad8';
+import { visits } from './visits.js?v=01db155ad8';
+import { downloads } from './counts.js?v=01db155ad8';
 
 const $ = s => document.querySelector(s), hero = $('.hero'), svg = $('.trail'), ship = $('.ship'), tip = $('.tip'), peg = $('.peg');
 

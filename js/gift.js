@@ -1,8 +1,8 @@
 // The New Year gift: 100 spurs and four random things for everyone. Log in with Discord, have it linked to your player, then
 // draw, once (gift.ccasmp.com checks, draws and remembers).
 // Comes up by itself once per browser, after that a small button stays until the gift is open or the days are over.
-import { el } from './feed.js?v=01db155ad8';
-import { PRIZES, TIERS, SPURS } from './prizes.js?v=01db155ad8';
+import { el } from './feed.js?v=faf93e0af6';
+import { PRIZES, TIERS, SPURS } from './prizes.js?v=faf93e0af6';
 
 const DESK = 'https://gift.ccasmp.com', APP = '1517632316690661448', UNTIL = Date.UTC(2027, 0, 4);      // the end of 3 January, UTC
 const LOCAL = typeof location !== 'undefined' && location.hostname === 'localhost', TRY = LOCAL && new URLSearchParams(location.search).get('gift');
@@ -56,9 +56,9 @@ function chances() {
   return d;
 }
 const ask = () => talk('We have a gift for you', `A New Year crate for everyone who plays here: ${SPURS} spurs and four random things from our supply crates.`,
-  button('Log in with Discord', TRY ? () => { pretend = Date.now(); look(); } : login), el('small', 'One crate per player, until 3 January, midnight (UTC). We only ask Discord for your account number.'), chances());
+  button('Log in with Discord', TRY ? () => { pretend = Date.now(); look(); } : login), el('small', 'For players with at least five hours on the server. One crate each, until 3 January, midnight (UTC).'), chances());
 
-// ---- where this visitor stands. The gift desk answers with one word: link, hour, none, ready, open, over or wait
+// ---- where this visitor stands. The gift desk answers with one word: link, play, none, ready, open, over or wait
 let pretend = 0;
 const played = TRY && TRY !== 'try' ? TRY.split(',').map(Number) : [6, 3, 17, 13];
 async function desk(path, body) {
@@ -73,12 +73,12 @@ async function look() {
 function hear(a) {
   const word = a.state ?? (SAY[a.error] ? a.error : 'down'); clearTimeout(timer);
   if (word === 'open' && valid(a.prizes)) return open(a.prizes, !a.fresh);
-  if (['link', 'hour', 'wait', 'down'].includes(word)) timer = setTimeout(() => document.hidden ? hear(a) : look(), TRY ? 1000 : word === 'link' ? 8000 : 30000);
+  if (['link', 'play', 'wait', 'down'].includes(word)) timer = setTimeout(() => document.hidden ? hear(a) : look(), TRY ? 1000 : word === 'link' ? 8000 : 30000);
   if (word === state) return; const was = state; state = word;             // the same answer again: leave the page alone
   if (word === 'login') store('gift-ticket', '');
   const code = t => el('code', t);
   if (word === 'ready') return talk(was === 'link' ? 'You\'re linked!' : 'Your crate is here', 'Now it\'s yours to open.', button('Open my crate', draw), chances());
-  if (word === 'hour') return talk('Almost there', 'Your Discord is linked. Play on the server for an hour in total, then your crate opens here. You have until 3 January, midnight (UTC).', link('How to join', 'join.html', 'btn'));
+  if (word === 'play') return talk('Almost there', 'Your Discord is linked. You need five hours on the survival server. Keep playing, and your crate opens here. You have until 3 January, midnight (UTC).', link('How to join', 'join.html', 'btn'));
   if (word === 'link') {
     const ol = el('ol', null, 'todo'), step = (...c) => { const li = el('li'); li.append(...c); ol.append(li); };
     step('In the game, type ', code('/discord link'), '. You get a code that works for 5 minutes.'); step('In our Discord, type ', code('/link'), ' and the code.'); step('Come back here. Your crate opens up within a minute.');
@@ -95,7 +95,7 @@ async function show() {
   if (box) return; build(); box.showModal(); store('gift-seen', '1'); tag();
   const mine = TRY ? null : (() => { try { return JSON.parse(store('gift-mine')); } catch { return null; } })();
   state = ''; valid(mine) ? open(mine, true) : store('gift-ticket') && !TRY ? (talk('One moment', 'We are looking for your crate.'), look()) : ask();
-  try { const { gift3d } = await import('./gift3d.js?v=01db155ad8'); const c = $('canvas'); if (c) { const s = await gift3d(c); if (!box) return s.stop(); scene = s; if (stage) stage(); } }
+  try { const { gift3d } = await import('./gift3d.js?v=faf93e0af6'); const c = $('canvas'); if (c) { const s = await gift3d(c); if (!box) return s.stop(); scene = s; if (stage) stage(); } }
   catch { box?.classList.add('still'); scene = null; if (stage) stage(); stage = null; }
 }
 

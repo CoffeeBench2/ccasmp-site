@@ -1,0 +1,52 @@
+{
+ "builds": [
+  {
+   "id": "lubelius-65f87a",
+   "team": "Lubelius",
+   "by": "Voidrapt0r, nibin_noeg, Ablaze_universe, abhisek29, Dumbasjester, Rohan51112, REEEDACTED and ElixPlays",
+   "look": 0
+  },
+  {
+   "id": "heavens-forge-7e9fb2",
+   "team": "Heaven's Forge",
+   "by": "Archangelled, M1INA and GRAFALIS",
+   "look": 0
+  },
+  {
+   "id": "dragon-technologies-96ab06",
+   "team": "Dragon Technologies",
+   "by": "Dragon36man, N1ghtmare_777, daftsugar4, BitsMCOfficial and Bhanu_Is_A_Noob",
+   "look": 0
+  },
+  {
+   "id": "certified-toasters-4268fa",
+   "team": "Certified Toasters",
+   "by": "ToasterGaming_IV, Alg3brAce3_14, TerminalVeloctiy, bananaegg4290, CreeperLD2, Manionn, samuka24s, scronkong, _AXO and MrNin1",
+   "look": 60
+  },
+  {
+   "id": "gremlins-1b512c",
+   "team": "Gremlins",
+   "by": "l_l68, manbob27, Sentient_Tstr and Tank9431",
+   "look": 0
+  },
+  {
+   "id": "poor-bananas-1caa20",
+   "team": "poor bananas",
+   "by": "404me_not_found, Bananaking3213, OKCHAOSCREATOR, aero_hifhoftof and duucky154",
+   "look": -45
+  },
+  {
+   "id": "lag-industries-263787",
+   "team": "Lag Industries",
+   "by": "KawaiiTomatou, Monoist, SideBlackStar, SweetYuzu, BloodyShoes_, WaffleEater223, CallMeTwilight and rover6447",
+   "look": 0
+  },
+  {
+   "id": "zeta-logistics-f050ec",
+   "team": "Zeta Logistics Co.",
+   "by": "snowbird1080, Alxelmalxel, Thunderjaww, Loid_47239, jambles_furry792, Alisam1808 and CC_Saturn",
+   "look": 0
+  }
+ ]
+}

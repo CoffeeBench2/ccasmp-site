@@ -1,7 +1,7 @@
 // The New Year crate in 3D. Every block and item is the game's own model (ccasmp-gift/mesh.py), and things lie, turn and
 // swing by the same numbers as in Create: items on the belt, the joints of the arm, the flaps of the funnels.
 // gift3d(canvas) -> { deal(prizes, onDrop), finish(), stop() }. Throws where WebGL 2 is missing.
-import { mul, turn } from './mat.js?v=b950ed3e57';
+import { mul, turn } from './mat.js?v=802a75298b';
 
 const SCENE = `#version 300 es
 in vec3 p; in vec2 t; in vec3 n; in float s; uniform mat4 view, sun, m; out vec2 uv; out vec3 N; out vec4 sh; out float ao;

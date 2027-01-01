@@ -1,5 +1,5 @@
 // The Season 3 world from above. Drawn on a canvas from 512 px tiles; world x and z are blocks.
-export const BORDER = 30000, MIN = 0.02, MAX = 1.6;              // pixels per block
+export const BORDER = 30000, MIN = 0.0115, MAX = 1.6;              // pixels per block
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 /** The finest picture that is not wasted at this zoom: the first level whose pixel is at least one screen pixel. */
 export const level = (levels, zoom, dpr = 1) => { const i = levels.findIndex(l => l.blocks * zoom * dpr >= 1); return i < 0 ? levels.length - 1 : i; };

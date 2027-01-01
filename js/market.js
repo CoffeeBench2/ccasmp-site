@@ -1,6 +1,6 @@
-import { get, GIST, el } from './feed.js?v=b7d4683360';
-import { face } from './skin.js?v=b7d4683360';
-import { clean, pick, rows, spurs } from './goods.js?v=b7d4683360';
+import { get, GIST, el } from './feed.js?v=32c7e8dfb5';
+import { face } from './skin.js?v=32c7e8dfb5';
+import { clean, pick, rows, spurs } from './goods.js?v=32c7e8dfb5';
 
 const $ = s => document.querySelector(s), out = $('#shops'), q = $('#what'), all = $('#all'); let shops = [];
 

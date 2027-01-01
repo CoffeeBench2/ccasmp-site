@@ -138,6 +138,7 @@ code { font: 600 .95em Consolas, "Cascadia Mono", monospace; background: #fffaf0
 .log-book li { display: grid; grid-template-columns: 24px 1.2fr 1fr 150px; gap: 4px 28px; align-items: center; padding: 10px 26px 10px 19px; } .log-book li + li { border-top: 1.5px solid var(--line); } .log-book .pic { align-self: center; } .log-book .what { padding-left: 14px; }
 .log-book b { font-weight: 600; overflow-wrap: anywhere; } .log-book small { display: block; color: var(--coffee); font-size: .95rem; line-height: 1.4; } .log-book .who { display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: center; min-width: 0; } .log-book canvas { width: 32px; height: 32px; image-rendering: pixelated; border-radius: 3px; } .log-book .name { font-weight: 500; font-variant-numeric: slashed-zero; } .log-book .val { text-align: right; font-size: 1.12rem; font-variant-numeric: tabular-nums; }
 .book { display: grid; grid-template-columns: 1.5fr 1fr; gap: 44px 56px; align-items: start; } .book .boards { display: block; } .book .log-book li { grid-template-columns: 24px 1.1fr 1.2fr 28px; gap: 4px 20px; } #more { margin-top: 18px; } #found + #front + #stamp, #front + #stamp { margin-top: 28px; }
+.red .log-book li { grid-template-columns: 24px 1.1fr 1.2fr 90px; } .red #fought { margin-top: 40px; } .red .fix { margin-top: 44px; }
 
 /* Until 31 December the pen draws a line under "My 2026" in the menu (js/yearend.js turns it on) */
 .year-end .top nav a[href$="year.html"] { position: relative; border-color: transparent; font-weight: 600; color: #f3cf86; }
@@ -171,6 +172,7 @@ code { font: 600 .95em Consolas, "Cascadia Mono", monospace; background: #fffaf0
   .ticks { font-size: .8rem; } .told dl { grid-template-columns: 1fr; } .year .acts button { padding-inline: 14px; }
   .wall { grid-template-columns: 1fr; } .wall li:first-child { grid-column: auto; grid-row: auto; } .mark { right: -6px; } .big > div { width: calc(100% - 16px); } .acts button { padding-inline: 14px; }
   .log-book li, .book .log-book li { grid-template-columns: 24px 1fr auto; gap: 6px 12px; padding-inline: 12px 14px; } .log-book { background-position: -8px 0; } .log-book .what { padding-left: 20px; } .log-book .who { grid-column: 2 / -1; grid-row: 2; padding-left: 20px; }
+  .red .log-book li { grid-template-columns: 24px 1fr auto; } .red .log-book .who { grid-column: 2; grid-row: 1; } .red .log-book .what { grid-column: 2; grid-row: 2; padding-left: 64px; } .red .log-book .val { grid-column: 3; grid-row: 1; }
   .hero { height: clamp(640px, 78svh, 780px); }
   .sheet header { padding: 12px 16px; } .goods { padding-inline: 16px; } .goods > li, .goods summary { grid-template-columns: auto 1fr auto; } .goods .what { grid-column: 1 / -1; } .goods .get, .goods .cost { text-align: left; }
   :root { --page: calc(100vw - 32px); } .legend { left: 16px; bottom: 74px; } .pass > div { padding: 20px; } .licence .in { grid-template-columns: 1fr; padding: 18px; } .photo { width: 100%; height: 230px; background-size: cover; } .licence header { padding: 11px 18px; } .mrz { padding: 12px 18px; } .top .wrap { padding-block: 6px; } .top nav { gap: 2px 14px; }
